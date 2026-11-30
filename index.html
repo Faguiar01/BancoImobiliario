@@ -821,7 +821,7 @@ function mostrarResultado() {
   salvarDebounced();
 }
 
-/* ---------- PDF ---------- */
+/* ---------- PDF CORRIGIDO ---------- */
 async function baixarPDF() {
   const btn = document.getElementById('btnPDF');
   const original = btn.innerHTML;
@@ -833,8 +833,8 @@ async function baixarPDF() {
   const slug = aluno.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jogador';
   const filename = `resultado-banco-imobiliario-${slug}.pdf`;
 
+  // Fallback caso a biblioteca não tenha carregado
   if (!window.html2pdf) {
-    // Fallback: impressão via navegador (só o certificado)
     btn.innerHTML = '🖨️ Abrindo impressão...';
     document.body.classList.add('print-result-only');
     setTimeout(() => {
@@ -848,34 +848,58 @@ async function baixarPDF() {
     return;
   }
 
+  let wrapper = null;
+
   try {
-    // Clona o certificado e monta um wrapper A4 limpo
+    // 1. Clona o certificado e remove os botões
     const cert = document.querySelector('.certificado').cloneNode(true);
     const b = cert.querySelector('button');
     if (b) b.remove();
     const nota = cert.querySelector('.pdf-nota');
     if (nota) nota.remove();
 
-    const wrap = document.createElement('div');
-    wrap.style.cssText = 'position:fixed; left:-10000px; top:0; width:210mm; padding:15mm; background:#ffffff; box-sizing:border-box; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;';
-    wrap.appendChild(cert);
-    document.body.appendChild(wrap);
+    // 2. Cria um container que fica oculto mas renderiza na tela
+    wrapper = document.createElement('div');
+    wrapper.style.position = 'absolute';
+    wrapper.style.left = '0';
+    wrapper.style.top = '0';
+    wrapper.style.width = '210mm'; // Largura A4
+    wrapper.style.zIndex = '-9999'; // Fica atrás de tudo
+    wrapper.style.background = '#ffffff';
+    wrapper.style.padding = '15mm'; // Margem interna do PDF
+    wrapper.style.boxSizing = 'border-box';
+    wrapper.style.fontFamily = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    
+    wrapper.appendChild(cert);
+    document.body.appendChild(wrapper);
 
+    // 3. Aguarda um instante para o navegador renderizar o elemento
+    await new Promise(resolve => setTimeout(resolve, 200));
+
+    // 4. Gera o PDF
     await html2pdf().set({
       margin: 0,
-      filename,
-      image: { type: 'jpeg', quality: 0.95 },
-      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false },
+      filename: filename,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        logging: false
+      },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    }).from(wrap).save();
+    }).from(wrapper).save();
 
-    document.body.removeChild(wrap);
+    // 5. Limpa o container
+    document.body.removeChild(wrapper);
+
     btn.innerHTML = '✅ PDF baixado!';
     setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 2000);
   } catch (err) {
-    console.error(err);
-    if (document.body.contains(wrap)) document.body.removeChild(wrap);
-    btn.innerHTML = '🖨️ Tentando pela impressão...';
+    console.error('Erro ao gerar PDF:', err);
+    if (wrapper && document.body.contains(wrapper)) document.body.removeChild(wrapper);
+    
+    btn.innerHTML = '❌ Erro. Tentando impressão...';
     document.body.classList.add('print-result-only');
     setTimeout(() => {
       window.print();

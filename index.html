@@ -858,13 +858,12 @@ async function baixarPDF() {
     const nota = cert.querySelector('.pdf-nota');
     if (nota) nota.remove();
 
-    // 2. Cria um container que fica oculto mas renderiza na tela
+    // 2. Cria um container fora da tela para não bugar a renderização
     wrapper = document.createElement('div');
     wrapper.style.position = 'absolute';
-    wrapper.style.left = '0';
+    wrapper.style.left = '-9999px'; // Move para fora da área visível
     wrapper.style.top = '0';
     wrapper.style.width = '210mm'; // Largura A4
-    wrapper.style.zIndex = '-9999'; // Fica atrás de tudo
     wrapper.style.background = '#ffffff';
     wrapper.style.padding = '15mm'; // Margem interna do PDF
     wrapper.style.boxSizing = 'border-box';
@@ -873,8 +872,10 @@ async function baixarPDF() {
     wrapper.appendChild(cert);
     document.body.appendChild(wrapper);
 
-    // 3. Aguarda um instante para o navegador renderizar o elemento
-    await new Promise(resolve => setTimeout(resolve, 200));
+    // 3. Aguarda o navegador renderizar o elemento de forma confiável
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    await new Promise(resolve => setTimeout(resolve, 150));
 
     // 4. Gera o PDF
     await html2pdf().set({
@@ -885,7 +886,8 @@ async function baixarPDF() {
         scale: 2,
         useCORS: true,
         backgroundColor: '#ffffff',
-        logging: false
+        logging: false,
+        scrollY: 0 // Evita problemas de scroll
       },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
     }).from(wrapper).save();

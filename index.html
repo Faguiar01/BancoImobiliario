@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resultado do meu jogo — Banco Imobiliário</title>
+<title>Resultado do meu jogo — Banco Imobiliário | Join Xperience</title>
 <style>
   :root{
     --azul:#1e3a8a;
     --azul-claro:#3b82f6;
     --verde:#059669;
+    --vermelho:#dc2626;
     --roxo:#7c3aed;
     --laranja:#ea580c;
     --amarelo:#f59e0b;
@@ -42,7 +43,7 @@
   .hero-top{
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
     margin-bottom: 10px;
     flex-wrap: wrap;
@@ -73,10 +74,10 @@
   .chip-salvo.show{opacity: 1;}
   .hero h1{
     margin: 0 0 4px;
-    font-size: 26px;
+    font-size: 25px;
     letter-spacing: -0.5px;
   }
-  .hero p{margin: 0; opacity: 0.85; font-size: 14px;}
+  .hero p{margin: 0; opacity: 0.88; font-size: 14px;}
   .progress-wrap{margin-top: 16px;}
   .progress-label{
     display:flex; justify-content:space-between;
@@ -150,7 +151,7 @@
     border-color: var(--azul-claro);
     background: white;
   }
-  textarea{resize: vertical; min-height: 56px;}
+  textarea{resize: vertical; min-height: 58px;}
 
   /* DASHBOARD KPIs */
   .dashboard{
@@ -175,7 +176,7 @@
   .kpi-label{
     font-size: 12px;
     font-weight: 600;
-    opacity: 0.9;
+    opacity: 0.92;
   }
   .kpi-val{
     font-size: 17px;
@@ -188,14 +189,14 @@
     background: linear-gradient(135deg, #0f172a, #1e3a8a);
     color: white;
     border-radius: 20px;
-    padding: 24px 20px;
+    padding: 22px 20px;
     text-align: center;
     margin-bottom: 14px;
     box-shadow: 0 8px 20px rgba(15,23,42,0.18);
   }
-  .patrimonio-card .kpi-label{opacity: 0.7; letter-spacing: 1px; text-transform: uppercase;}
+  .patrimonio-card .kpi-label{opacity: 0.75; letter-spacing: 1px; text-transform: uppercase;}
   .patrimonio-val{
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 800;
     letter-spacing: -1.5px;
     margin: 4px 0 8px;
@@ -207,6 +208,55 @@
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
+  }
+  .sub-kpis{
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 12px;
+    color: #cbd5e1;
+    flex-wrap: wrap;
+  }
+  .sub-kpis strong{color: #fff;}
+
+  /* CONCILIAÇÃO DE CAIXA */
+  .auditoria-box{
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .auditoria-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  @media (min-width: 560px){
+    .auditoria-grid{grid-template-columns: 1.3fr 1fr;}
+  }
+  .status-conciliacao{
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    background: #e2e8f0;
+    color: #475569;
+  }
+  .status-conciliacao.ok{
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+  .status-conciliacao.erro{
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
   }
 
   /* ITEM LINES */
@@ -333,39 +383,47 @@
     background: linear-gradient(135deg, #fffbeb, #fef3c7);
     border: 3px solid var(--amarelo);
     border-radius: 20px;
-    padding: 28px 20px;
+    padding: 26px 20px;
     text-align: center;
   }
-  .cert-emoji{font-size: 56px; line-height: 1; margin-bottom: 6px;}
+  .cert-sa{
+    font-size: 11px;
+    font-weight: 700;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .cert-emoji{font-size: 52px; line-height: 1; margin-bottom: 6px;}
   .cert-titulo{font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 1px; text-transform: uppercase;}
   .cert-nivel{
     font-size: 24px;
     font-weight: 800;
     color: #78350f;
-    margin: 4px 0 6px;
+    margin: 4px 0 4px;
     letter-spacing: -0.5px;
   }
   .cert-nome{
     font-size: 15px;
     color: #334155;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     font-weight: 600;
   }
   .cert-frase{
     background: white;
     border-radius: 12px;
-    padding: 12px 14px;
+    padding: 10px 14px;
     font-style: italic;
     font-size: 14px;
     color: #334155;
-    margin: 0 auto 18px;
-    max-width: 500px;
+    margin: 0 auto 16px;
+    max-width: 520px;
   }
   .cert-grid{
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     text-align: left;
   }
   .cert-grid > div{
@@ -378,7 +436,7 @@
   }
   .cert-grid .kpi-label{color: var(--muted);}
   .cert-grid > div > span:last-child{
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     color: var(--azul);
   }
@@ -435,10 +493,6 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-  }
-
-  /* Modo print só certificado (fallback do PDF) */
-  @media print{
     body.print-result-only .hero,
     body.print-result-only .card:not(.resultado),
     body.print-result-only .dashboard,
@@ -467,14 +521,14 @@
 
   <header class="hero">
     <div class="hero-top">
-      <span class="badge">🎲 Banco Imobiliário · Rotinas Administrativas</span>
+      <span class="badge">🎲 Join Xperience · Projeto Metalúrgica Joinville</span>
       <span class="chip-salvo" id="chipSalvo">✓ Salvo</span>
     </div>
     <h1>Resultado do meu jogo</h1>
-    <p>Preencha em 10 minutinhos o que você viveu na mesa. Se fechar, não perde — volta de onde parou.</p>
+    <p>Preencha em 10 minutinhos o que rolou na mesa. Se fechar a página, seus dados ficam salvos.</p>
     <div class="progress-wrap">
       <div class="progress-label">
-        <span>Progresso</span>
+        <span>Progresso do diagnóstico</span>
         <span id="progressPct">0%</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -483,14 +537,14 @@
 
   <section class="card">
     <h2>🧑 Quem jogou?</h2>
-    <p class="hint">Seus dados e o apelido da sua "empresa".</p>
+    <p class="hint">Seus dados e o apelido da sua empresa no tabuleiro.</p>
     <div class="grid-3">
       <label class="field">Seu nome<input id="aluno" type="text" placeholder="Nome completo"></label>
       <label class="field">Turma<input id="turma" type="text" placeholder="Ex.: ADM 1"></label>
       <label class="field">Data<input id="data" type="date"></label>
     </div>
     <div class="grid-2">
-      <label class="field">Apelido da sua empresa<input id="empresa" type="text" placeholder="Ex.: Império do Zé"></label>
+      <label class="field">Apelido da sua empresa<input id="empresa" type="text" placeholder="Ex.: Metalúrgica Alpha"></label>
       <label class="field">Emoji que te representa
         <select id="emoji">
           <option value="🎲">🎲 Dado</option>
@@ -505,108 +559,121 @@
       </label>
     </div>
     <label class="field">Capital inicial recebido (R$)
-      <input id="capital" type="number" step="0.01" min="0" placeholder="Ex.: 1500">
+      <input id="capital" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ex.: 1500">
     </label>
   </section>
 
   <section class="dashboard">
     <div class="card-kpi caixa">
-      <span class="kpi-label">💰 Caixa</span>
+      <span class="kpi-label">💰 Caixa Calculado</span>
       <span class="kpi-val" id="kpiCaixa">R$ 0,00</span>
     </div>
     <div class="card-kpi bens">
-      <span class="kpi-label">🏠 Bens</span>
+      <span class="kpi-label">🏠 Bens (Ativos)</span>
       <span class="kpi-val" id="kpiBens">R$ 0,00</span>
     </div>
     <div class="card-kpi dividas">
-      <span class="kpi-label">💳 Dívidas</span>
+      <span class="kpi-label">💳 Dívidas (Passivos)</span>
       <span class="kpi-val" id="kpiDividas">R$ 0,00</span>
     </div>
   </section>
 
   <section class="patrimonio-card">
-    <span class="kpi-label">Patrimônio líquido</span>
+    <span class="kpi-label">Patrimônio líquido (Caixa + Bens − Dívidas)</span>
     <div class="patrimonio-val" id="patrimonio">R$ 0,00</div>
     <div class="titulo-jogador" id="tituloJogador">Aguardando o jogo...</div>
+    <div class="sub-kpis">
+      <span>Ativo Total: <strong id="kpiAtivoTotal">R$ 0,00</strong></span>
+      <span>•</span>
+      <span>Impostos/Taxas pagos: <strong id="kpiImpostos">R$ 0,00</strong></span>
+    </div>
   </section>
 
   <section class="card">
-    <h2>🎯 O que rolou no jogo?</h2>
-    <p class="hint">Escolha o tipo e digite o valor. Não precisa preencher todas as linhas.</p>
+    <h2>🎯 O que rolou no jogo? (Fluxo de Caixa)</h2>
+    <p class="hint">Escolha o tipo de movimentação e digite o valor.</p>
     <div id="transacoes-container"></div>
-    <button type="button" class="btn-add" onclick="addTransacao()">+ Adicionar outra</button>
+    <button type="button" class="btn-add" onclick="addTransacao()">+ Adicionar outra movimentação</button>
+
+    <div class="auditoria-box">
+      <div class="auditoria-grid">
+        <label class="field">🔍 Conferência: quanto dinheiro físico sobrou na sua mão na mesa? (R$)
+          <input id="caixaContado" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Conte as notas e digite aqui">
+        </label>
+        <div class="status-conciliacao" id="statusConciliacao">
+          Digite o valor contado na mesa para conferir o caixa
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="card">
-    <h2>🏠 O que você conquistou?</h2>
-    <p class="hint">Bens que você comprou durante o jogo.</p>
+    <h2>🏠 O que você conquistou? (Bens / Ativos)</h2>
+    <p class="hint">Imóveis, terrenos ou empresas que terminaram o jogo com você.</p>
     <div id="bens-container"></div>
     <button type="button" class="btn-add" onclick="addBem()">+ Adicionar outro bem</button>
   </section>
 
   <section class="card">
-    <h2>💳 O que ficou pendente?</h2>
-    <p class="hint">Empréstimos, aluguéis a pagar, impostos, multas...</p>
+    <h2>💳 O que ficou pendente? (Dívidas / Passivos)</h2>
+    <p class="hint">Empréstimos, aluguéis a pagar, impostos ou multas não quitadas.</p>
     <div id="dividas-container"></div>
-    <button type="button" class="btn-add" onclick="addDivida()">+ Adicionar outra</button>
+    <button type="button" class="btn-add" onclick="addDivida()">+ Adicionar outra obrigação</button>
     <label class="checkbox-line">
       <input type="checkbox" id="semDividas" onchange="calcular()">
-      Não tive dívidas
+      Terminei sem dívidas pendentes
     </label>
   </section>
 
   <section class="card">
-    <h2>💭 Reflexão rápida</h2>
-    <p class="hint">Sem resposta certa. É só o que você sentiu e pensou.</p>
-    <label class="field" style="margin-bottom:10px;">Momento mais tenso do jogo
-      <textarea id="dificuldade" placeholder="Ex.: quando caí na casa do aluguel mais caro..."></textarea>
+    <h2>💭 Reflexão rápida & Conexão com o Projeto</h2>
+    <p class="hint">Sem resposta certa ou errada — o importante é conectar o jogo com a rotina administrativa.</p>
+    <label class="field" style="margin-bottom:10px;">1. Qual foi o momento mais tenso do jogo ou a maior dificuldade para controlar o dinheiro?
+      <textarea id="dificuldade" placeholder="Ex.: esqueci de anotar um pagamento; caí num aluguel caro sem reserva..."></textarea>
     </label>
-    <label class="field" style="margin-bottom:10px;">De qual compra você se arrependeu?
-      <textarea id="arrependimento" placeholder="Ex.: comprei um terreno caro e fiquei sem caixa..."></textarea>
+    <label class="field" style="margin-bottom:10px;">2. De qual compra você se arrependeu (ou o que faria diferente com o caixa)?
+      <textarea id="arrependimento" placeholder="Ex.: comprei vários terrenos sem deixar reserva para impostos e aluguéis..."></textarea>
     </label>
-    <label class="field" style="margin-bottom:10px;">O que você fez quando ficou sem dinheiro?
-      <textarea id="semDinheiro" placeholder="Ex.: peguei empréstimo, vendi um imóvel..."></textarea>
+    <label class="field" style="margin-bottom:10px;">3. Financeiro vs. Contábil: quando você comprou um imóvel, seu dinheiro em caixa diminuiu, mas seu patrimônio continuou igual. Por que isso acontece?
+      <textarea id="contabilFinanceiro" placeholder="Ex.: o dinheiro saiu do caixa (financeiro), mas virou um bem da empresa (patrimônio/contábil)..."></textarea>
     </label>
-    <label class="field">Se pudesse voltar 10 minutos no jogo, o que faria diferente?
-      <textarea id="fariaDiferente" placeholder="Ex.: teria guardado mais caixa..."></textarea>
+    <label class="field">4. Conexão com a Metalúrgica Joinville: se uma partida rápida já gera erro de caixa sem controle, o que acontece numa empresa real sem rotinas organizadas e sem uso correto do ERP?
+      <textarea id="conexao" placeholder="Ex.: perda de prazos de impostos, falta de dinheiro para pagar fornecedores, decisões erradas..."></textarea>
     </label>
   </section>
 
   <section class="card">
     <h2>✍️ Sua frase do jogo</h2>
-    <p class="hint">Resuma em uma frase como foi jogar hoje.</p>
-    <input id="frase" type="text" placeholder='Ex.: "Comprei tudo e fiquei sem pagar aluguel."'>
-  </section>
-
-  <section class="card">
-    <h2>🔗 Conexão com a vida real</h2>
-    <p class="hint">Onde você viu isso no seu trabalho, estágio ou dia a dia?</p>
-    <textarea id="conexao" placeholder="Ex.: no mercado onde trabalho, o dono anota tudo no caderno..."></textarea>
+    <p class="hint">Resuma em uma frase sua experiência de gestão hoje.</p>
+    <input id="frase" type="text" placeholder='Ex.: "Aprendi que ter muitos bens sem dinheiro em caixa quebra a empresa."'>
   </section>
 
   <button type="button" class="btn-resultado" onclick="mostrarResultado()">🎉 Ver meu resultado</button>
 
   <section class="card resultado" id="resultado" hidden>
     <div class="certificado">
+      <div class="cert-sa">SA: Join Xperience · Projeto Metalúrgica Joinville</div>
       <div class="cert-emoji" id="certEmoji">🎲</div>
       <div class="cert-titulo">Você terminou como</div>
       <div class="cert-nivel" id="certNivel">—</div>
       <div class="cert-nome" id="certNome">—</div>
       <div class="cert-frase" id="certFrase">—</div>
       <div class="cert-grid">
-        <div><span class="kpi-label">💰 Caixa</span><span id="certCaixa">R$ 0,00</span></div>
-        <div><span class="kpi-label">🏠 Bens</span><span id="certBens">R$ 0,00</span></div>
-        <div><span class="kpi-label">💳 Dívidas</span><span id="certDividas">R$ 0,00</span></div>
-        <div><span class="kpi-label">📊 Patrimônio</span><span id="certPatrimonio">R$ 0,00</span></div>
+        <div><span class="kpi-label">💰 Caixa Calculado</span><span id="certCaixa">R$ 0,00</span></div>
+        <div><span class="kpi-label">🏠 Bens (Ativos)</span><span id="certBens">R$ 0,00</span></div>
+        <div><span class="kpi-label">💳 Dívidas (Passivos)</span><span id="certDividas">R$ 0,00</span></div>
+        <div><span class="kpi-label">📊 Patrimônio Líquido</span><span id="certPatrimonio">R$ 0,00</span></div>
+        <div><span class="kpi-label">🧾 Impostos/Taxas Pagos</span><span id="certImpostos">R$ 0,00</span></div>
+        <div><span class="kpi-label">🔍 Conciliação de Caixa</span><span id="certConciliacao">—</span></div>
       </div>
       <div class="cert-msg" id="certMsg">—</div>
       <button type="button" class="btn-pdf" id="btnPDF" onclick="baixarPDF()">📄 Baixar PDF do resultado</button>
-      <div class="pdf-nota">O PDF contém apenas este certificado. É este arquivo que você entrega ao professor.</div>
+      <div class="pdf-nota">O PDF contém apenas este certificado. Entregue este arquivo ao professor.</div>
     </div>
   </section>
 
   <div class="rodape">
-    Rotinas de apoio administrativo contábil e financeiro · atividade pós-jogo
+    Rotinas de Apoio Administrativo Contábil e Financeiro · Diagnóstico Inicial
     <br><br>
     <a id="btnLimpar" onclick="limparTudo()">Limpar todos os dados e recomeçar</a>
   </div>
@@ -615,14 +682,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script>
 const fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const SAVE_KEY = 'bi_relatorio_v1';
+const SAVE_KEY = 'bi_relatorio_joinville_v2';
 
-const CAMPOS_SIMPLES = ['aluno','turma','data','empresa','emoji','capital','dificuldade','arrependimento','semDinheiro','fariaDiferente','frase','conexao'];
+const CAMPOS_SIMPLES = [
+  'aluno','turma','data','empresa','emoji','capital',
+  'caixaContado','dificuldade','arrependimento','contabilFinanceiro','conexao','frase'
+];
 
 const TIPOS_TX = {
   entrada: [
     ['aluguel_recebido', 'Aluguel recebido'],
-    ['pagamento_cliente', 'Pagamento de cliente'],
+    ['pagamento_cliente', 'Pagamento de cliente / rodada'],
     ['venda_imovel', 'Venda de imóvel'],
     ['bonus', 'Bônus / carta de sorte'],
     ['emprestimo_recebido', 'Empréstimo recebido'],
@@ -639,7 +709,7 @@ const TIPOS_TX = {
   ]
 };
 
-const OPCOES_BENS = ['Terreno', 'Casa', 'Apartamento', 'Hotel', 'Empresa', 'Outro bem'];
+const OPCOES_BENS = ['Terreno', 'Casa', 'Apartamento', 'Hotel', 'Empresa / Companhia', 'Outro bem'];
 const OPCOES_DIVIDAS = ['Empréstimo bancário', 'Aluguel atrasado', 'Imposto a pagar', 'Multa pendente', 'Outra dívida'];
 
 /* ---------- CRIAÇÃO DE LINHAS ---------- */
@@ -667,6 +737,7 @@ function criarLinhaTx() {
   div.querySelector('.btn-remove').addEventListener('click', () => { div.remove(); calcular(); salvarDebounced(); });
   return div;
 }
+
 function criarLinhaBem() {
   const div = document.createElement('div');
   div.className = 'item-line bem-line';
@@ -686,6 +757,7 @@ function criarLinhaBem() {
   div.querySelector('.btn-remove').addEventListener('click', () => { div.remove(); calcular(); salvarDebounced(); });
   return div;
 }
+
 function criarLinhaDivida() {
   const div = document.createElement('div');
   div.className = 'item-line divida-line';
@@ -723,14 +795,18 @@ function calcularTitulo(patrimonio, capital) {
 }
 
 function calcular() {
-  let entradas = 0, saidas = 0;
+  let entradas = 0, saidas = 0, impostos = 0;
   document.querySelectorAll('.tx-line').forEach(line => {
     const tipo = line.querySelector('.tx-tipo').value;
     const val = parseFloat(line.querySelector('.tx-valor').value) || 0;
     line.classList.toggle('has-value', !!tipo && val > 0);
     if (!tipo || val <= 0) return;
-    if (tipo.startsWith('entrada|')) entradas += val;
-    else saidas += val;
+    if (tipo.startsWith('entrada|')) {
+      entradas += val;
+    } else {
+      saidas += val;
+      if (tipo === 'saida|imposto' || tipo === 'saida|multa') impostos += val;
+    }
   });
 
   let bens = 0;
@@ -751,17 +827,43 @@ function calcular() {
 
   const capital = parseFloat(document.getElementById('capital').value) || 0;
   const caixa = capital + entradas - saidas;
-  const patrimonio = caixa + bens - dividas;
+  const ativoTotal = caixa + bens;
+  const patrimonio = ativoTotal - dividas;
 
   document.getElementById('kpiCaixa').textContent = fmt.format(caixa);
   document.getElementById('kpiBens').textContent = fmt.format(bens);
   document.getElementById('kpiDividas').textContent = fmt.format(dividas);
   document.getElementById('patrimonio').textContent = fmt.format(patrimonio);
+  document.getElementById('kpiAtivoTotal').textContent = fmt.format(ativoTotal);
+  document.getElementById('kpiImpostos').textContent = fmt.format(impostos);
 
   const titulo = calcularTitulo(patrimonio, capital);
   document.getElementById('tituloJogador').textContent = titulo.emoji + ' ' + titulo.nome;
 
-  window._dados = { caixa, bens, dividas, patrimonio, capital };
+  // Conciliação de Caixa
+  const contadoRaw = document.getElementById('caixaContado').value;
+  const statusEl = document.getElementById('statusConciliacao');
+  let textoConciliacao = 'Não conferido';
+
+  if (contadoRaw === '') {
+    statusEl.className = 'status-conciliacao';
+    statusEl.textContent = 'Digite o valor contado na mesa para conferir o caixa';
+  } else {
+    const contado = parseFloat(contadoRaw) || 0;
+    const dif = contado - caixa;
+    if (Math.abs(dif) < 0.01) {
+      statusEl.className = 'status-conciliacao ok';
+      statusEl.textContent = '✅ Caixa conciliado! Bateu exato com os registros.';
+      textoConciliacao = '✅ Bateu exato';
+    } else {
+      const sinal = dif > 0 ? '+' : '';
+      statusEl.className = 'status-conciliacao erro';
+      statusEl.textContent = `⚠️ Diferença de ${sinal}${fmt.format(dif)} entre a mesa e o anotado!`;
+      textoConciliacao = `⚠️ Dif. ${sinal}${fmt.format(dif)}`;
+    }
+  }
+
+  window._dados = { caixa, bens, dividas, patrimonio, capital, impostos, textoConciliacao };
   atualizarProgresso();
 }
 
@@ -775,13 +877,13 @@ function atualizarProgresso() {
     !!document.getElementById('empresa').value.trim(),
     (parseFloat(document.getElementById('capital').value) || 0) > 0,
     temTx(),
+    document.getElementById('caixaContado').value !== '',
     temBem() || temDiv() || document.getElementById('semDividas').checked,
     !!document.getElementById('dificuldade').value.trim(),
     !!document.getElementById('arrependimento').value.trim(),
-    !!document.getElementById('semDinheiro').value.trim(),
-    !!document.getElementById('fariaDiferente').value.trim(),
-    !!document.getElementById('frase').value.trim(),
-    !!document.getElementById('conexao').value.trim()
+    !!document.getElementById('contabilFinanceiro').value.trim(),
+    !!document.getElementById('conexao').value.trim(),
+    !!document.getElementById('frase').value.trim()
   ];
   const pct = Math.round(checks.filter(Boolean).length / checks.length * 100);
   document.getElementById('progressPct').textContent = pct + '%';
@@ -790,29 +892,32 @@ function atualizarProgresso() {
 
 /* ---------- RESULTADO ---------- */
 function mensagemFinal(d) {
-  if (d.patrimonio < 0)              return 'Ficou no vermelho. Na vida real, isso seria um alerta: hora de revisar as contas!';
-  if (d.patrimonio < d.capital)      return 'Você terminou abaixo do que começou. Sem controle do caixa, o dinheiro escorre entre os dedos.';
+  if (d.patrimonio < 0)              return 'Ficou no vermelho. Na vida real, isso seria um alerta: hora de revisar os controles!';
+  if (d.patrimonio < d.capital)      return 'Terminou abaixo do capital inicial. Sem controle do caixa, o dinheiro escorre entre os dedos.';
   if (d.patrimonio < d.capital * 2)  return 'Crescimento sólido! Você mostrou que dá para avançar sem perder o controle.';
-  if (d.patrimonio < d.capital * 3)  return 'Excelente! Você equilibrou compras, vendas e caixa como um gestor de verdade.';
-  return 'Impressionante! Dominou o tabuleiro — mas será que faria o mesmo na vida real?';
+  if (d.patrimonio < d.capital * 3)  return 'Excelente! Você equilibrou compras, obrigações e caixa como um gestor de verdade.';
+  return 'Impressionante! Dominou o tabuleiro — agora o desafio é levar essa organização para a Metalúrgica Joinville.';
 }
 
 function mostrarResultado() {
   calcular();
   const d = window._dados;
   const titulo = calcularTitulo(d.patrimonio, d.capital);
-  const nome = document.getElementById('aluno').value || 'Jogador(a)';
+  const nome = document.getElementById('aluno').value.trim() || 'Jogador(a)';
+  const empresa = document.getElementById('empresa').value.trim();
   const emoji = document.getElementById('emoji').value || titulo.emoji;
-  const frase = document.getElementById('frase').value.trim() || 'Joguei, aprendi, sobrevivi.';
+  const frase = document.getElementById('frase').value.trim() || 'Joguei, registrei e analisei meus resultados.';
 
   document.getElementById('certEmoji').textContent = emoji;
   document.getElementById('certNivel').textContent = titulo.emoji + ' ' + titulo.nome;
-  document.getElementById('certNome').textContent = nome;
+  document.getElementById('certNome').textContent = empresa ? `${nome} · ${empresa}` : nome;
   document.getElementById('certFrase').textContent = '"' + frase + '"';
   document.getElementById('certCaixa').textContent = fmt.format(d.caixa);
   document.getElementById('certBens').textContent = fmt.format(d.bens);
   document.getElementById('certDividas').textContent = fmt.format(d.dividas);
   document.getElementById('certPatrimonio').textContent = fmt.format(d.patrimonio);
+  document.getElementById('certImpostos').textContent = fmt.format(d.impostos);
+  document.getElementById('certConciliacao').textContent = d.textoConciliacao;
   document.getElementById('certMsg').textContent = mensagemFinal(d);
 
   const res = document.getElementById('resultado');
@@ -821,7 +926,7 @@ function mostrarResultado() {
   salvarDebounced();
 }
 
-/* ---------- PDF CORRIGIDO ---------- */
+/* ---------- PDF ---------- */
 async function baixarPDF() {
   const btn = document.getElementById('btnPDF');
   const original = btn.innerHTML;
@@ -833,7 +938,6 @@ async function baixarPDF() {
   const slug = aluno.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jogador';
   const filename = `resultado-banco-imobiliario-${slug}.pdf`;
 
-  // Fallback caso a biblioteca não tenha carregado
   if (!window.html2pdf) {
     btn.innerHTML = '🖨️ Abrindo impressão...';
     document.body.classList.add('print-result-only');
@@ -851,33 +955,29 @@ async function baixarPDF() {
   let wrapper = null;
 
   try {
-    // 1. Clona o certificado e remove os botões
     const cert = document.querySelector('.certificado').cloneNode(true);
     const b = cert.querySelector('button');
     if (b) b.remove();
     const nota = cert.querySelector('.pdf-nota');
     if (nota) nota.remove();
 
-    // 2. Cria um container fora da tela para não bugar a renderização
     wrapper = document.createElement('div');
     wrapper.style.position = 'absolute';
-    wrapper.style.left = '-9999px'; // Move para fora da área visível
+    wrapper.style.left = '-9999px';
     wrapper.style.top = '0';
-    wrapper.style.width = '210mm'; // Largura A4
+    wrapper.style.width = '210mm';
     wrapper.style.background = '#ffffff';
-    wrapper.style.padding = '15mm'; // Margem interna do PDF
+    wrapper.style.padding = '15mm';
     wrapper.style.boxSizing = 'border-box';
     wrapper.style.fontFamily = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-    
+
     wrapper.appendChild(cert);
     document.body.appendChild(wrapper);
 
-    // 3. Aguarda o navegador renderizar o elemento de forma confiável
     await new Promise(resolve => requestAnimationFrame(resolve));
     await new Promise(resolve => requestAnimationFrame(resolve));
     await new Promise(resolve => setTimeout(resolve, 150));
 
-    // 4. Gera o PDF
     await html2pdf().set({
       margin: 0,
       filename: filename,
@@ -887,12 +987,11 @@ async function baixarPDF() {
         useCORS: true,
         backgroundColor: '#ffffff',
         logging: false,
-        scrollY: 0 // Evita problemas de scroll
+        scrollY: 0
       },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
     }).from(wrapper).save();
 
-    // 5. Limpa o container
     document.body.removeChild(wrapper);
 
     btn.innerHTML = '✅ PDF baixado!';
@@ -900,7 +999,7 @@ async function baixarPDF() {
   } catch (err) {
     console.error('Erro ao gerar PDF:', err);
     if (wrapper && document.body.contains(wrapper)) document.body.removeChild(wrapper);
-    
+
     btn.innerHTML = '❌ Erro. Tentando impressão...';
     document.body.classList.add('print-result-only');
     setTimeout(() => {
@@ -945,9 +1044,7 @@ function salvar() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(coletarEstado()));
     flashSalvo();
-  } catch (e) {
-    console.warn('Não foi possível salvar:', e);
-  }
+  } catch (e) {}
 }
 
 function salvarDebounced() {
@@ -1014,19 +1111,15 @@ function limparTudo() {
 
 /* ---------- INICIALIZAÇÃO ---------- */
 (function init() {
-  // Cria linhas padrão
-  for (let i = 0; i < 3; i++) document.getElementById('transacoes-container').appendChild(criarLinhaTx());
+  for (let i = 0; i < 4; i++) document.getElementById('transacoes-container').appendChild(criarLinhaTx());
   for (let i = 0; i < 2; i++) document.getElementById('bens-container').appendChild(criarLinhaBem());
   for (let i = 0; i < 2; i++) document.getElementById('dividas-container').appendChild(criarLinhaDivida());
 
-  // Data padrão
   const dataEl = document.getElementById('data');
   if (!dataEl.value) dataEl.valueAsDate = new Date();
 
-  // Tenta restaurar do celular
   restaurar();
 
-  // Bind de salvamento em todos os campos fixos
   CAMPOS_SIMPLES.forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;

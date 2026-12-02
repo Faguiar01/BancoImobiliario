@@ -3,1133 +3,608 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resultado do meu jogo — Banco Imobiliário | Join Xperience</title>
+<title>Relatório Individual — Banco Imobiliário Adaptado</title>
 <style>
   :root{
-    --azul:#1e3a8a;
-    --azul-claro:#3b82f6;
-    --verde:#059669;
-    --vermelho:#dc2626;
-    --roxo:#7c3aed;
-    --laranja:#ea580c;
-    --amarelo:#f59e0b;
-    --bg:#f1f5f9;
-    --card:#ffffff;
-    --texto:#0f172a;
-    --muted:#64748b;
-    --borda:#e2e8f0;
+    --azul:#1f4e79;
+    --azul-claro:#eaf2f8;
+    --cinza:#f4f6f8;
+    --borda:#b8c4ce;
+    --texto:#1f2933;
+    --verde:#1e6b3a;
+    --vermelho:#9b1c1c;
   }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{margin:0; padding:0;}
+  *{box-sizing:border-box;}
   body{
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--texto);
-    font-size: 15px;
-    line-height: 1.45;
-    padding: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    color:var(--texto);
+    margin:0;
+    padding:24px;
+    background:#e9eef3;
+    font-size:13px;
   }
-  .app{max-width: 760px; margin: 0 auto;}
-
-  /* HERO */
-  .hero{
-    background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 60%, #6d28d9 100%);
-    color: white;
-    padding: 22px 20px;
-    border-radius: 20px;
-    margin-bottom: 14px;
-    position: relative;
+  .folha{
+    max-width:1000px;
+    margin:0 auto;
+    background:#fff;
+    padding:26px 30px;
+    border-radius:10px;
+    box-shadow:0 4px 18px rgba(0,0,0,.12);
   }
-  .hero-top{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
+  h1{
+    margin:0 0 4px;
+    font-size:22px;
+    color:var(--azul);
+    text-align:center;
+    text-transform:uppercase;
+    letter-spacing:.5px;
   }
-  .badge{
-    display:inline-block;
-    background: rgba(255,255,255,0.18);
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .3px;
+  .subtitulo{
+    text-align:center;
+    color:#52616b;
+    margin-bottom:18px;
+    font-size:12px;
   }
-  .chip-salvo{
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: rgba(34,197,94,0.25);
-    color: #bbf7d0;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
+  h2{
+    font-size:14px;
+    background:var(--azul);
+    color:#fff;
+    padding:6px 10px;
+    margin:18px 0 8px;
+    border-radius:4px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
   }
-  .chip-salvo.show{opacity: 1;}
-  .hero h1{
-    margin: 0 0 4px;
-    font-size: 25px;
-    letter-spacing: -0.5px;
+  .dados-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:10px 16px;
   }
-  .hero p{margin: 0; opacity: 0.88; font-size: 14px;}
-  .progress-wrap{margin-top: 16px;}
-  .progress-label{
-    display:flex; justify-content:space-between;
-    font-size: 12px; font-weight: 600;
-    margin-bottom: 6px;
-    opacity: 0.9;
+  .dados-subgrid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:10px 16px;
+    grid-column:1 / -1;
   }
-  .progress-bar{
-    height: 10px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill{
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #fbbf24, #f59e0b);
-    border-radius: 999px;
-    transition: width 0.4s ease;
-  }
-
-  /* CARDS */
-  .card{
-    background: var(--card);
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 14px;
-    box-shadow: 0 1px 3px rgba(15,23,42,0.06);
-  }
-  .card h2{
-    margin: 0 0 4px;
-    font-size: 17px;
-    color: var(--texto);
-  }
-  .hint{
-    color: var(--muted);
-    font-size: 13px;
-    margin: 0 0 12px;
-  }
-
-  /* GRIDS */
-  .grid-3{display:grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px;}
-  .grid-2{display:grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px;}
-  @media (min-width: 560px){
-    .grid-3{grid-template-columns: 2fr 1fr 1fr;}
-    .grid-2{grid-template-columns: 2fr 1fr;}
-  }
-  label.field{
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #334155;
-  }
-
-  /* INPUTS */
+  .campo{display:flex; flex-direction:column; gap:3px;}
+  .campo label{font-weight:bold; font-size:11px; color:#334e68;}
   input, select, textarea{
-    font-family: inherit;
-    font-size: 16px;
-    padding: 11px 12px;
-    border: 2px solid var(--borda);
-    border-radius: 12px;
-    background: #f8fafc;
-    color: var(--texto);
-    width: 100%;
-    transition: border-color 0.2s, background 0.2s;
+    font-family:inherit;
+    font-size:13px;
+    padding:6px 8px;
+    border:1px solid var(--borda);
+    border-radius:4px;
+    background:#fff;
+    color:var(--texto);
+    width:100%;
   }
-  input:focus, select:focus, textarea:focus{
-    outline: none;
-    border-color: var(--azul-claro);
-    background: white;
+  input[type="number"]{text-align:right;}
+  textarea{resize:vertical; min-height:56px;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
   }
-  textarea{resize: vertical; min-height: 58px;}
-
-  /* DASHBOARD KPIs */
-  .dashboard{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
+  th, td{
+    border:1px solid var(--borda);
+    padding:5px 6px;
+    vertical-align:middle;
   }
-  .card-kpi{
-    border-radius: 16px;
-    padding: 14px 12px;
-    color: white;
-    min-height: 88px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+  th{
+    background:var(--azul-claro);
+    color:var(--azul);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.3px;
   }
-  .caixa{background: linear-gradient(135deg, #059669, #10b981);}
-  .bens{background: linear-gradient(135deg, #7c3aed, #a855f7);}
-  .dividas{background: linear-gradient(135deg, #ea580c, #f97316);}
-  .kpi-label{
-    font-size: 12px;
-    font-weight: 600;
-    opacity: 0.92;
+  td input, td select{
+    border:none;
+    padding:3px 4px;
+    background:transparent;
   }
-  .kpi-val{
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
+  td input:focus, td select:focus{
+    outline:1px solid var(--azul);
+    background:#fff;
   }
-
-  /* PATRIMÔNIO */
-  .patrimonio-card{
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    color: white;
-    border-radius: 20px;
-    padding: 22px 20px;
-    text-align: center;
-    margin-bottom: 14px;
-    box-shadow: 0 8px 20px rgba(15,23,42,0.18);
+  .linha-total td{
+    background:var(--cinza);
+    font-weight:bold;
   }
-  .patrimonio-card .kpi-label{opacity: 0.75; letter-spacing: 1px; text-transform: uppercase;}
-  .patrimonio-val{
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    margin: 4px 0 8px;
+  .valor-total{
+    text-align:right;
+    font-weight:bold;
+    color:var(--azul);
+    white-space:nowrap;
   }
-  .titulo-jogador{
-    display: inline-block;
-    background: rgba(255,255,255,0.15);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
+  .btn-linha{
+    background:#fff;
+    color:var(--azul);
+    border:1px solid #fff;
+    padding:2px 8px;
+    font-size:11px;
+    border-radius:3px;
+    cursor:pointer;
+    font-weight:bold;
   }
-  .sub-kpis{
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255,255,255,0.12);
-    font-size: 12px;
-    color: #cbd5e1;
-    flex-wrap: wrap;
+  .btn-linha:hover{background:var(--azul-claro);}
+  .resumo-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 18px;
+    margin-top:8px;
   }
-  .sub-kpis strong{color: #fff;}
-
-  /* CONCILIAÇÃO DE CAIXA */
-  .auditoria-box{
-    background: #f8fafc;
-    border: 2px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 14px;
-    margin-top: 12px;
+  .resumo-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px dashed var(--borda);
+    padding:7px 4px;
+    gap:12px;
   }
-  .auditoria-grid{
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    align-items: center;
+  .resumo-item span:first-child{font-weight:bold; color:#334e68;}
+  .resumo-item output{
+    font-weight:bold;
+    color:var(--azul);
+    white-space:nowrap;
   }
-  @media (min-width: 560px){
-    .auditoria-grid{grid-template-columns: 1.3fr 1fr;}
+  .destaque{
+    background:var(--azul-claro);
+    border:1px solid var(--azul);
+    border-radius:5px;
+    padding:8px 10px;
+    margin-top:10px;
   }
-  .status-conciliacao{
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-    background: #e2e8f0;
-    color: #475569;
+  .destaque .resumo-item{border-bottom:none;}
+  .destaque output{font-size:16px;}
+  .alerta{color:var(--vermelho); font-weight:bold;}
+  .ok{color:var(--verde); font-weight:bold;}
+  .rodape-acoes{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-top:18px;
+    flex-wrap:wrap;
   }
-  .status-conciliacao.ok{
-    background: #dcfce7;
-    color: #166534;
-    border: 1px solid #86efac;
+  .status-salvo{
+    font-size:11px;
+    color:#52616b;
   }
-  .status-conciliacao.erro{
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fca5a5;
+  .botoes{
+    display:flex;
+    gap:10px;
+    justify-content:flex-end;
   }
-
-  /* ITEM LINES */
-  .item-line{
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px;
-    padding: 12px;
-    border: 2px solid var(--borda);
-    border-radius: 12px;
-    background: #fafbfc;
-    margin-bottom: 8px;
-    transition: border-color 0.2s, background 0.2s;
+  button{
+    border:none;
+    padding:9px 16px;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:13px;
   }
-  .item-line.has-value{
-    border-color: #a5b4fc;
-    background: #eef2ff;
+  .btn-principal{background:var(--azul); color:#fff;}
+  .btn-secundario{background:#d9e2ec; color:#243b53;}
+  button:hover{opacity:.9;}
+  .obs{
+    font-size:11px;
+    color:#52616b;
+    margin-top:4px;
   }
-  .item-line > select{grid-column: 1 / -1;}
-  .item-line > .valor-wrap{grid-column: 1;}
-  .item-line > .btn-remove{grid-column: 2; align-self: center;}
-  @media (min-width: 560px){
-    .item-line{grid-template-columns: 1fr 160px auto;}
-    .item-line > select{grid-column: auto;}
-    .item-line > .valor-wrap{grid-column: auto;}
-    .item-line > .btn-remove{grid-column: auto;}
+  .assinatura{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    margin-top:24px;
   }
-
-  .valor-wrap{
-    display: flex;
-    align-items: center;
-    border: 2px solid var(--borda);
-    border-radius: 12px;
-    background: white;
-    padding: 0 10px;
+  .linha-assinatura{
+    border-top:1px solid #333;
+    margin-top:28px;
+    padding-top:4px;
+    text-align:center;
+    font-size:11px;
   }
-  .valor-wrap:focus-within{border-color: var(--azul-claro);}
-  .valor-wrap .prefix{
-    color: var(--muted);
-    font-weight: 700;
-    font-size: 14px;
-    padding-right: 4px;
-  }
-  .valor-wrap input{
-    border: none;
-    background: transparent;
-    padding: 10px 0;
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .valor-wrap input:focus{outline: none;}
-
-  .btn-remove{
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: none;
-    background: #fee2e2;
-    color: #dc2626;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-    padding: 0;
-  }
-  .btn-remove:hover{background: #fecaca;}
-
-  .btn-add{
-    background: white;
-    border: 2px dashed #cbd5e1;
-    color: #475569;
-    padding: 12px;
-    border-radius: 12px;
-    width: 100%;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: inherit;
-  }
-  .btn-add:hover{
-    border-color: var(--azul-claro);
-    color: var(--azul-claro);
-    background: #eff6ff;
-  }
-
-  .checkbox-line{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #334155;
-    cursor: pointer;
-  }
-  .checkbox-line input{
-    width: 20px;
-    height: 20px;
-    accent-color: var(--azul-claro);
-  }
-
-  /* BOTÃO RESULTADO */
-  .btn-resultado{
-    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-    color: white;
-    border: none;
-    padding: 18px 32px;
-    border-radius: 16px;
-    font-size: 18px;
-    font-weight: 800;
-    cursor: pointer;
-    width: 100%;
-    box-shadow: 0 10px 24px rgba(30,58,138,0.35);
-    font-family: inherit;
-    transition: transform 0.1s;
-    margin-bottom: 14px;
-  }
-  .btn-resultado:active{transform: scale(0.98);}
-
-  /* RESULTADO */
-  .resultado[hidden]{display: none;}
-  .certificado{
-    background: linear-gradient(135deg, #fffbeb, #fef3c7);
-    border: 3px solid var(--amarelo);
-    border-radius: 20px;
-    padding: 26px 20px;
-    text-align: center;
-  }
-  .cert-sa{
-    font-size: 11px;
-    font-weight: 700;
-    color: #92400e;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 8px;
-  }
-  .cert-emoji{font-size: 52px; line-height: 1; margin-bottom: 6px;}
-  .cert-titulo{font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 1px; text-transform: uppercase;}
-  .cert-nivel{
-    font-size: 24px;
-    font-weight: 800;
-    color: #78350f;
-    margin: 4px 0 4px;
-    letter-spacing: -0.5px;
-  }
-  .cert-nome{
-    font-size: 15px;
-    color: #334155;
-    margin-bottom: 12px;
-    font-weight: 600;
-  }
-  .cert-frase{
-    background: white;
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-style: italic;
-    font-size: 14px;
-    color: #334155;
-    margin: 0 auto 16px;
-    max-width: 520px;
-  }
-  .cert-grid{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
-    text-align: left;
-  }
-  .cert-grid > div{
-    background: white;
-    border-radius: 10px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .cert-grid .kpi-label{color: var(--muted);}
-  .cert-grid > div > span:last-child{
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--azul);
-  }
-  .cert-msg{
-    font-size: 14px;
-    color: #78350f;
-    font-weight: 600;
-    margin-bottom: 18px;
-  }
-  .btn-pdf{
-    background: var(--azul);
-    color: white;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 12px;
-    font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
-    font-family: inherit;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 4px 12px rgba(30,58,138,0.25);
-    transition: transform 0.1s;
-  }
-  .btn-pdf:active{transform: scale(0.98);}
-  .btn-pdf:disabled{opacity: 0.7; cursor: wait;}
-  .pdf-nota{
-    font-size: 11px;
-    color: #92400e;
-    margin-top: 8px;
-  }
-
-  .rodape{
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    padding: 8px 0 20px;
-  }
-  .rodape a{
-    color: var(--muted);
-    text-decoration: underline;
-    cursor: pointer;
-  }
-
   @media print{
-    @page{size: A4; margin: 10mm;}
-    body{background: white; padding: 0; font-size: 12px;}
-    .no-print{display: none !important;}
-    .hero, .dashboard, .patrimonio-card{box-shadow: none;}
-    .card, .card-kpi, .patrimonio-card, .certificado{page-break-inside: avoid;}
-    input, select, textarea{border: 1px solid #94a3b8; background: white !important;}
-    .card-kpi, .patrimonio-card{
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    body.print-result-only .hero,
-    body.print-result-only .card:not(.resultado),
-    body.print-result-only .dashboard,
-    body.print-result-only .patrimonio-card,
-    body.print-result-only .rodape,
-    body.print-result-only .btn-resultado,
-    body.print-result-only .btn-pdf,
-    body.print-result-only .pdf-nota,
-    body.print-result-only #btnLimpar{
-      display: none !important;
-    }
-    body.print-result-only #resultado{
-      display: block !important;
-      margin: 0 !important;
-    }
-    body.print-result-only .certificado{
-      border: 3px solid #f59e0b !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+    @page{size:A4; margin:12mm;}
+    body{background:#fff; padding:0; font-size:11.5px;}
+    .folha{box-shadow:none; padding:0; max-width:none; border-radius:0;}
+    .no-print{display:none !important;}
+    h2{background:#1f4e79 !important; color:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    th{background:#eaf2f8 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    input, select, textarea{border:1px solid #999; background:#fff !important;}
+    td select{appearance:none; -webkit-appearance:none;}
+    table{page-break-inside:auto;}
+    tr{page-break-inside:avoid;}
+    .bloco{page-break-inside:avoid;}
   }
 </style>
 </head>
 <body>
-<div class="app">
 
-  <header class="hero">
-    <div class="hero-top">
-      <span class="badge">🎲 Join Xperience · Projeto Metalúrgica Joinville</span>
-      <span class="chip-salvo" id="chipSalvo">✓ Salvo</span>
+<div class="folha">
+  <h1>Relatório Individual</h1>
+  <div class="subtitulo">Banco Imobiliário Adaptado — SA: Join Xperience | Projeto: Metalúrgica Joinville</div>
+
+  <div class="dados-grid">
+    <div class="campo">
+      <label for="aluno">Nome do aluno</label>
+      <input id="aluno" type="text" placeholder="Seu nome completo">
     </div>
-    <h1>Resultado do meu jogo</h1>
-    <p>Preencha em 10 minutinhos o que rolou na mesa. Se fechar a página, seus dados ficam salvos.</p>
-    <div class="progress-wrap">
-      <div class="progress-label">
-        <span>Progresso do diagnóstico</span>
-        <span id="progressPct">0%</span>
+    <div class="campo">
+      <label for="turma">Turma</label>
+      <input id="turma" type="text" placeholder="Ex.: ADM 1">
+    </div>
+    <div class="campo">
+      <label for="data">Data</label>
+      <input id="data" type="date">
+    </div>
+    <div class="dados-subgrid">
+      <div class="campo">
+        <label for="empresa">Nome da empresa no jogo (opcional)</label>
+        <input id="empresa" type="text" placeholder="Ex.: Metalúrgica Alpha">
       </div>
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-    </div>
-  </header>
-
-  <section class="card">
-    <h2>🧑 Quem jogou?</h2>
-    <p class="hint">Seus dados e o apelido da sua empresa no tabuleiro.</p>
-    <div class="grid-3">
-      <label class="field">Seu nome<input id="aluno" type="text" placeholder="Nome completo"></label>
-      <label class="field">Turma<input id="turma" type="text" placeholder="Ex.: ADM 1"></label>
-      <label class="field">Data<input id="data" type="date"></label>
-    </div>
-    <div class="grid-2">
-      <label class="field">Apelido da sua empresa<input id="empresa" type="text" placeholder="Ex.: Metalúrgica Alpha"></label>
-      <label class="field">Emoji que te representa
-        <select id="emoji">
-          <option value="🎲">🎲 Dado</option>
-          <option value="😎">😎 Confiante</option>
-          <option value="🤑">🤑 Bilionário</option>
-          <option value="🧠">🧠 Estrategista</option>
-          <option value="🚀">🚀 Em alta</option>
-          <option value="🦊">🦊 Esperto</option>
-          <option value="🐯">🐯 Feroz</option>
-          <option value="🌟">🌟 Estrela</option>
-        </select>
-      </label>
-    </div>
-    <label class="field">Capital inicial recebido (R$)
-      <input id="capital" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ex.: 1500">
-    </label>
-  </section>
-
-  <section class="dashboard">
-    <div class="card-kpi caixa">
-      <span class="kpi-label">💰 Caixa Calculado</span>
-      <span class="kpi-val" id="kpiCaixa">R$ 0,00</span>
-    </div>
-    <div class="card-kpi bens">
-      <span class="kpi-label">🏠 Bens (Ativos)</span>
-      <span class="kpi-val" id="kpiBens">R$ 0,00</span>
-    </div>
-    <div class="card-kpi dividas">
-      <span class="kpi-label">💳 Dívidas (Passivos)</span>
-      <span class="kpi-val" id="kpiDividas">R$ 0,00</span>
-    </div>
-  </section>
-
-  <section class="patrimonio-card">
-    <span class="kpi-label">Patrimônio líquido (Caixa + Bens − Dívidas)</span>
-    <div class="patrimonio-val" id="patrimonio">R$ 0,00</div>
-    <div class="titulo-jogador" id="tituloJogador">Aguardando o jogo...</div>
-    <div class="sub-kpis">
-      <span>Ativo Total: <strong id="kpiAtivoTotal">R$ 0,00</strong></span>
-      <span>•</span>
-      <span>Impostos/Taxas pagos: <strong id="kpiImpostos">R$ 0,00</strong></span>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>🎯 O que rolou no jogo? (Fluxo de Caixa)</h2>
-    <p class="hint">Escolha o tipo de movimentação e digite o valor.</p>
-    <div id="transacoes-container"></div>
-    <button type="button" class="btn-add" onclick="addTransacao()">+ Adicionar outra movimentação</button>
-
-    <div class="auditoria-box">
-      <div class="auditoria-grid">
-        <label class="field">🔍 Conferência: quanto dinheiro físico sobrou na sua mão na mesa? (R$)
-          <input id="caixaContado" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Conte as notas e digite aqui">
-        </label>
-        <div class="status-conciliacao" id="statusConciliacao">
-          Digite o valor contado na mesa para conferir o caixa
-        </div>
+      <div class="campo">
+        <label for="capital">Capital inicial recebido (R$)</label>
+        <input id="capital" type="number" step="0.01" min="0" value="0" oninput="calcular()">
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
-    <h2>🏠 O que você conquistou? (Bens / Ativos)</h2>
-    <p class="hint">Imóveis, terrenos ou empresas que terminaram o jogo com você.</p>
-    <div id="bens-container"></div>
-    <button type="button" class="btn-add" onclick="addBem()">+ Adicionar outro bem</button>
-  </section>
-
-  <section class="card">
-    <h2>💳 O que ficou pendente? (Dívidas / Passivos)</h2>
-    <p class="hint">Empréstimos, aluguéis a pagar, impostos ou multas não quitadas.</p>
-    <div id="dividas-container"></div>
-    <button type="button" class="btn-add" onclick="addDivida()">+ Adicionar outra obrigação</button>
-    <label class="checkbox-line">
-      <input type="checkbox" id="semDividas" onchange="calcular()">
-      Terminei sem dívidas pendentes
-    </label>
-  </section>
-
-  <section class="card">
-    <h2>💭 Reflexão rápida & Conexão com o Projeto</h2>
-    <p class="hint">Sem resposta certa ou errada — o importante é conectar o jogo com a rotina administrativa.</p>
-    <label class="field" style="margin-bottom:10px;">1. Qual foi o momento mais tenso do jogo ou a maior dificuldade para controlar o dinheiro?
-      <textarea id="dificuldade" placeholder="Ex.: esqueci de anotar um pagamento; caí num aluguel caro sem reserva..."></textarea>
-    </label>
-    <label class="field" style="margin-bottom:10px;">2. De qual compra você se arrependeu (ou o que faria diferente com o caixa)?
-      <textarea id="arrependimento" placeholder="Ex.: comprei vários terrenos sem deixar reserva para impostos e aluguéis..."></textarea>
-    </label>
-    <label class="field" style="margin-bottom:10px;">3. Financeiro vs. Contábil: quando você comprou um imóvel, seu dinheiro em caixa diminuiu, mas seu patrimônio continuou igual. Por que isso acontece?
-      <textarea id="contabilFinanceiro" placeholder="Ex.: o dinheiro saiu do caixa (financeiro), mas virou um bem da empresa (patrimônio/contábil)..."></textarea>
-    </label>
-    <label class="field">4. Conexão com a Metalúrgica Joinville: se uma partida rápida já gera erro de caixa sem controle, o que acontece numa empresa real sem rotinas organizadas e sem uso correto do ERP?
-      <textarea id="conexao" placeholder="Ex.: perda de prazos de impostos, falta de dinheiro para pagar fornecedores, decisões erradas..."></textarea>
-    </label>
-  </section>
-
-  <section class="card">
-    <h2>✍️ Sua frase do jogo</h2>
-    <p class="hint">Resuma em uma frase sua experiência de gestão hoje.</p>
-    <input id="frase" type="text" placeholder='Ex.: "Aprendi que ter muitos bens sem dinheiro em caixa quebra a empresa."'>
-  </section>
-
-  <button type="button" class="btn-resultado" onclick="mostrarResultado()">🎉 Ver meu resultado</button>
-
-  <section class="card resultado" id="resultado" hidden>
-    <div class="certificado">
-      <div class="cert-sa">SA: Join Xperience · Projeto Metalúrgica Joinville</div>
-      <div class="cert-emoji" id="certEmoji">🎲</div>
-      <div class="cert-titulo">Você terminou como</div>
-      <div class="cert-nivel" id="certNivel">—</div>
-      <div class="cert-nome" id="certNome">—</div>
-      <div class="cert-frase" id="certFrase">—</div>
-      <div class="cert-grid">
-        <div><span class="kpi-label">💰 Caixa Calculado</span><span id="certCaixa">R$ 0,00</span></div>
-        <div><span class="kpi-label">🏠 Bens (Ativos)</span><span id="certBens">R$ 0,00</span></div>
-        <div><span class="kpi-label">💳 Dívidas (Passivos)</span><span id="certDividas">R$ 0,00</span></div>
-        <div><span class="kpi-label">📊 Patrimônio Líquido</span><span id="certPatrimonio">R$ 0,00</span></div>
-        <div><span class="kpi-label">🧾 Impostos/Taxas Pagos</span><span id="certImpostos">R$ 0,00</span></div>
-        <div><span class="kpi-label">🔍 Conciliação de Caixa</span><span id="certConciliacao">—</span></div>
+  <div class="bloco">
+    <h2>
+      <span>1. Fluxo de caixa — meus registros no jogo</span>
+      <button type="button" class="btn-linha no-print" onclick="adicionarLinhaFluxo()">+ Adicionar linha</button>
+    </h2>
+    <p class="obs">Registre apenas transações que realmente ocorreram. Entrada = dinheiro que entrou. Saída = dinheiro que saiu.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:6%;">Nº</th>
+          <th>Histórico da transação</th>
+          <th style="width:24%;">Natureza da operação</th>
+          <th style="width:16%;">Entrada (R$)</th>
+          <th style="width:16%;">Saída (R$)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-fluxo"></tbody>
+      <tfoot>
+        <tr class="linha-total">
+          <td colspan="3">Totais</td>
+          <td class="valor-total"><output id="totalEntradas">R$ 0,00</output></td>
+          <td class="valor-total"><output id="totalSaidas">R$ 0,00</output></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="destaque">
+      <div class="resumo-item">
+        <span>Saldo final calculado: capital inicial + entradas − saídas</span>
+        <output id="saldoFinal">R$ 0,00</output>
       </div>
-      <div class="cert-msg" id="certMsg">—</div>
-      <button type="button" class="btn-pdf" id="btnPDF" onclick="baixarPDF()">📄 Baixar PDF do resultado</button>
-      <div class="pdf-nota">O PDF contém apenas este certificado. Entregue este arquivo ao professor.</div>
     </div>
-  </section>
+  </div>
 
-  <div class="rodape">
-    Rotinas de Apoio Administrativo Contábil e Financeiro · Diagnóstico Inicial
-    <br><br>
-    <a id="btnLimpar" onclick="limparTudo()">Limpar todos os dados e recomeçar</a>
+  <div class="bloco">
+    <h2>
+      <span>2. Bens e direitos — ativos</span>
+      <button type="button" class="btn-linha no-print" onclick="adicionarLinhaBem()">+ Adicionar linha</button>
+    </h2>
+    <p class="obs">Liste imóveis, terrenos, empresas e outros bens que você adquiriu e manteve até o final do jogo.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:6%;">Nº</th>
+          <th>Descrição do bem</th>
+          <th style="width:22%;">Valor investido (R$)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-bens"></tbody>
+      <tfoot>
+        <tr class="linha-total">
+          <td colspan="2">Total de bens</td>
+          <td class="valor-total"><output id="totalBens">R$ 0,00</output></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="bloco">
+    <h2>
+      <span>3. Dívidas e obrigações — passivos</span>
+      <button type="button" class="btn-linha no-print" onclick="adicionarLinhaDivida()">+ Adicionar linha</button>
+    </h2>
+    <p class="obs">Liste empréstimos, aluguéis a pagar, impostos, multas e outras obrigações pendentes ao final da partida.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:6%;">Nº</th>
+          <th>Descrição da dívida/obrigação</th>
+          <th style="width:22%;">Valor (R$)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-dividas"></tbody>
+      <tfoot>
+        <tr class="linha-total">
+          <td colspan="2">Total de dívidas</td>
+          <td class="valor-total"><output id="totalDividas">R$ 0,00</output></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="bloco">
+    <h2>4. Resumo final e conferência de caixa</h2>
+    <div class="resumo-grid">
+      <div class="resumo-item"><span>Caixa final calculado</span><output id="resumoCaixa">R$ 0,00</output></div>
+      <div class="resumo-item"><span>Total de bens (ativos)</span><output id="resumoBens">R$ 0,00</output></div>
+      <div class="resumo-item"><span>Total de dívidas (passivos)</span><output id="resumoDividas">R$ 0,00</output></div>
+      <div class="resumo-item"><span>Patrimônio líquido</span><output id="patrimonio">R$ 0,00</output></div>
+      <div class="resumo-item"><span>Ativo total (caixa + bens)</span><output id="ativoTotal">R$ 0,00</output></div>
+      <div class="resumo-item"><span>Total pago em impostos / taxas</span><output id="totalImpostos">R$ 0,00</output></div>
+    </div>
+
+    <div class="destaque">
+      <div class="resumo-item">
+        <span>Conferência: caixa contado na mesa (opcional)</span>
+        <input id="caixaContado" type="number" step="0.01" min="0" style="max-width:160px;" oninput="calcular()">
+      </div>
+      <div class="resumo-item">
+        <span>Diferença entre caixa contado e calculado</span>
+        <output id="diferenca">—</output>
+      </div>
+      <p class="obs" style="margin:4px 0 0;">Se a diferença não for zero, explique no campo de reflexão. Na rotina administrativa, essa conferência é essencial.</p>
+    </div>
+  </div>
+
+  <div class="bloco">
+    <h2>5. Reflexão individual</h2>
+    <div class="campo">
+      <label for="dificuldade">1. Qual foi a maior dificuldade para controlar o dinheiro durante o jogo?</label>
+      <textarea id="dificuldade" placeholder="Ex.: esqueci de registrar uma saída; confundi dinheiro em caixa com lucro; comprei sem deixar reserva..."></textarea>
+    </div>
+    <div class="campo" style="margin-top:8px;">
+      <label for="diferencaConceito">2. Explique com suas palavras a diferença entre Contábil e Financeiro usando exemplos do jogo.</label>
+      <textarea id="diferencaConceito" placeholder="Ex.: quando comprei um terreno, o dinheiro saiu do caixa (financeiro), mas entrou um bem no patrimônio (contábil)..."></textarea>
+    </div>
+    <div class="campo" style="margin-top:8px;">
+      <label for="conexaoProjeto">3. Conexão com o Projeto: Se uma partida rápida já gera falhas sem registro padronizado, que problemas a "Metalúrgica Joinville" enfrenta ao crescer sem organizar suas rotinas e o sistema ERP?</label>
+      <textarea id="conexaoProjeto" placeholder="Ex.: falta de controle no fluxo de caixa, atraso no pagamento de impostos, pagamentos duplicados, decisões sem dados confiáveis..."></textarea>
+    </div>
+    <div class="campo" style="margin-top:8px;">
+      <label for="aprendizado">4. O que você aprendeu que levará para a rotina administrativa?</label>
+      <textarea id="aprendizado" placeholder="Ex.: registrar toda entrada e saída; conferir o caixa; separar bens de despesas..."></textarea>
+    </div>
+  </div>
+
+  <div class="assinatura">
+    <div class="linha-assinatura">Assinatura do aluno</div>
+    <div class="linha-assinatura">Visto do professor</div>
+  </div>
+
+  <div class="rodape-acoes no-print">
+    <span class="status-salvo" id="statusSalvo">Salvamento automático ativo neste navegador.</span>
+    <div class="botoes">
+      <button class="btn-secundario" type="button" onclick="limparDados()">Limpar</button>
+      <button class="btn-secundario" type="button" onclick="calcular()">Recalcular</button>
+      <button class="btn-principal" type="button" onclick="window.print()">Imprimir / Salvar em PDF</button>
+    </div>
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script>
-const fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const SAVE_KEY = 'bi_relatorio_joinville_v2';
+  const STORAGE_KEY = 'relatorio_bi_classico_v1';
+  const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
-const CAMPOS_SIMPLES = [
-  'aluno','turma','data','empresa','emoji','capital',
-  'caixaContado','dificuldade','arrependimento','contabilFinanceiro','conexao','frase'
-];
-
-const TIPOS_TX = {
-  entrada: [
-    ['aluguel_recebido', 'Aluguel recebido'],
-    ['pagamento_cliente', 'Pagamento de cliente / rodada'],
-    ['venda_imovel', 'Venda de imóvel'],
-    ['bonus', 'Bônus / carta de sorte'],
-    ['emprestimo_recebido', 'Empréstimo recebido'],
-    ['outro_entrada', 'Outra entrada']
-  ],
-  saida: [
-    ['compra_imovel', 'Compra de imóvel / terreno'],
-    ['aluguel_pago', 'Aluguel pago'],
-    ['imposto', 'Imposto / taxa'],
-    ['multa', 'Multa'],
-    ['pagamento_emprestimo', 'Pagamento de empréstimo'],
-    ['manutencao', 'Manutenção / obra'],
-    ['outro_saida', 'Outra saída']
-  ]
-};
-
-const OPCOES_BENS = ['Terreno', 'Casa', 'Apartamento', 'Hotel', 'Empresa / Companhia', 'Outro bem'];
-const OPCOES_DIVIDAS = ['Empréstimo bancário', 'Aluguel atrasado', 'Imposto a pagar', 'Multa pendente', 'Outra dívida'];
-
-/* ---------- CRIAÇÃO DE LINHAS ---------- */
-function criarLinhaTx() {
-  const div = document.createElement('div');
-  div.className = 'item-line tx-line';
-  div.innerHTML = `
-    <select class="tx-tipo">
-      <option value="">— O que aconteceu? —</option>
-      <optgroup label="💰 Entrada (recebi)">
-        ${TIPOS_TX.entrada.map(([v, l]) => `<option value="entrada|${v}">${l}</option>`).join('')}
-      </optgroup>
-      <optgroup label="💸 Saída (paguei)">
-        ${TIPOS_TX.saida.map(([v, l]) => `<option value="saida|${v}">${l}</option>`).join('')}
-      </optgroup>
-    </select>
-    <div class="valor-wrap">
-      <span class="prefix">R$</span>
-      <input class="tx-valor" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00">
-    </div>
-    <button type="button" class="btn-remove" title="Remover">✕</button>
-  `;
-  div.querySelector('.tx-tipo').addEventListener('change', () => { calcular(); salvarDebounced(); });
-  div.querySelector('.tx-valor').addEventListener('input', () => { calcular(); salvarDebounced(); });
-  div.querySelector('.btn-remove').addEventListener('click', () => { div.remove(); calcular(); salvarDebounced(); });
-  return div;
-}
-
-function criarLinhaBem() {
-  const div = document.createElement('div');
-  div.className = 'item-line bem-line';
-  div.innerHTML = `
-    <select class="bem-tipo">
-      <option value="">— Qual bem? —</option>
-      ${OPCOES_BENS.map(o => `<option value="${o}">${o}</option>`).join('')}
-    </select>
-    <div class="valor-wrap">
-      <span class="prefix">R$</span>
-      <input class="bem-valor" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00">
-    </div>
-    <button type="button" class="btn-remove" title="Remover">✕</button>
-  `;
-  div.querySelector('.bem-tipo').addEventListener('change', () => { calcular(); salvarDebounced(); });
-  div.querySelector('.bem-valor').addEventListener('input', () => { calcular(); salvarDebounced(); });
-  div.querySelector('.btn-remove').addEventListener('click', () => { div.remove(); calcular(); salvarDebounced(); });
-  return div;
-}
-
-function criarLinhaDivida() {
-  const div = document.createElement('div');
-  div.className = 'item-line divida-line';
-  div.innerHTML = `
-    <select class="divida-tipo">
-      <option value="">— Qual dívida? —</option>
-      ${OPCOES_DIVIDAS.map(o => `<option value="${o}">${o}</option>`).join('')}
-    </select>
-    <div class="valor-wrap">
-      <span class="prefix">R$</span>
-      <input class="divida-valor" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00">
-    </div>
-    <button type="button" class="btn-remove" title="Remover">✕</button>
-  `;
-  div.querySelector('.divida-tipo').addEventListener('change', () => { calcular(); salvarDebounced(); });
-  div.querySelector('.divida-valor').addEventListener('input', () => { calcular(); salvarDebounced(); });
-  div.querySelector('.btn-remove').addEventListener('click', () => { div.remove(); calcular(); salvarDebounced(); });
-  return div;
-}
-
-function addTransacao() { document.getElementById('transacoes-container').appendChild(criarLinhaTx()); calcular(); salvarDebounced(); }
-function addBem()       { document.getElementById('bens-container').appendChild(criarLinhaBem()); calcular(); salvarDebounced(); }
-function addDivida()    { document.getElementById('dividas-container').appendChild(criarLinhaDivida()); calcular(); salvarDebounced(); }
-
-/* ---------- CÁLCULOS ---------- */
-function calcularTitulo(patrimonio, capital) {
-  const base = capital > 0 ? capital : 1000;
-  if (patrimonio < 0)               return { emoji: '🔴', nome: 'No Vermelho' };
-  if (patrimonio === 0)             return { emoji: '😅', nome: 'Sobrevivente' };
-  if (patrimonio < base)            return { emoji: '🌱', nome: 'Aprendiz de Gestor' };
-  if (patrimonio < base * 2)        return { emoji: '💼', nome: 'Gestor Iniciante' };
-  if (patrimonio < base * 3)        return { emoji: '📈', nome: 'Empresário Promissor' };
-  if (patrimonio < base * 5)        return { emoji: '🏆', nome: 'Magnata do Tabuleiro' };
-  return { emoji: '👑', nome: 'Lenda do Mercado' };
-}
-
-function calcular() {
-  let entradas = 0, saidas = 0, impostos = 0;
-  document.querySelectorAll('.tx-line').forEach(line => {
-    const tipo = line.querySelector('.tx-tipo').value;
-    const val = parseFloat(line.querySelector('.tx-valor').value) || 0;
-    line.classList.toggle('has-value', !!tipo && val > 0);
-    if (!tipo || val <= 0) return;
-    if (tipo.startsWith('entrada|')) {
-      entradas += val;
-    } else {
-      saidas += val;
-      if (tipo === 'saida|imposto' || tipo === 'saida|multa') impostos += val;
-    }
-  });
-
-  let bens = 0;
-  document.querySelectorAll('.bem-line').forEach(line => {
-    const tipo = line.querySelector('.bem-tipo').value;
-    const val = parseFloat(line.querySelector('.bem-valor').value) || 0;
-    line.classList.toggle('has-value', !!tipo && val > 0);
-    if (tipo && val > 0) bens += val;
-  });
-
-  let dividas = 0;
-  document.querySelectorAll('.divida-line').forEach(line => {
-    const tipo = line.querySelector('.divida-tipo').value;
-    const val = parseFloat(line.querySelector('.divida-valor').value) || 0;
-    line.classList.toggle('has-value', !!tipo && val > 0);
-    if (tipo && val > 0) dividas += val;
-  });
-
-  const capital = parseFloat(document.getElementById('capital').value) || 0;
-  const caixa = capital + entradas - saidas;
-  const ativoTotal = caixa + bens;
-  const patrimonio = ativoTotal - dividas;
-
-  document.getElementById('kpiCaixa').textContent = fmt.format(caixa);
-  document.getElementById('kpiBens').textContent = fmt.format(bens);
-  document.getElementById('kpiDividas').textContent = fmt.format(dividas);
-  document.getElementById('patrimonio').textContent = fmt.format(patrimonio);
-  document.getElementById('kpiAtivoTotal').textContent = fmt.format(ativoTotal);
-  document.getElementById('kpiImpostos').textContent = fmt.format(impostos);
-
-  const titulo = calcularTitulo(patrimonio, capital);
-  document.getElementById('tituloJogador').textContent = titulo.emoji + ' ' + titulo.nome;
-
-  // Conciliação de Caixa
-  const contadoRaw = document.getElementById('caixaContado').value;
-  const statusEl = document.getElementById('statusConciliacao');
-  let textoConciliacao = 'Não conferido';
-
-  if (contadoRaw === '') {
-    statusEl.className = 'status-conciliacao';
-    statusEl.textContent = 'Digite o valor contado na mesa para conferir o caixa';
-  } else {
-    const contado = parseFloat(contadoRaw) || 0;
-    const dif = contado - caixa;
-    if (Math.abs(dif) < 0.01) {
-      statusEl.className = 'status-conciliacao ok';
-      statusEl.textContent = '✅ Caixa conciliado! Bateu exato com os registros.';
-      textoConciliacao = '✅ Bateu exato';
-    } else {
-      const sinal = dif > 0 ? '+' : '';
-      statusEl.className = 'status-conciliacao erro';
-      statusEl.textContent = `⚠️ Diferença de ${sinal}${fmt.format(dif)} entre a mesa e o anotado!`;
-      textoConciliacao = `⚠️ Dif. ${sinal}${fmt.format(dif)}`;
-    }
-  }
-
-  window._dados = { caixa, bens, dividas, patrimonio, capital, impostos, textoConciliacao };
-  atualizarProgresso();
-}
-
-function temTx()   { return [...document.querySelectorAll('.tx-line')].some(l => l.classList.contains('has-value')); }
-function temBem()  { return [...document.querySelectorAll('.bem-line')].some(l => l.classList.contains('has-value')); }
-function temDiv()  { return [...document.querySelectorAll('.divida-line')].some(l => l.classList.contains('has-value')); }
-
-function atualizarProgresso() {
-  const checks = [
-    !!document.getElementById('aluno').value.trim(),
-    !!document.getElementById('empresa').value.trim(),
-    (parseFloat(document.getElementById('capital').value) || 0) > 0,
-    temTx(),
-    document.getElementById('caixaContado').value !== '',
-    temBem() || temDiv() || document.getElementById('semDividas').checked,
-    !!document.getElementById('dificuldade').value.trim(),
-    !!document.getElementById('arrependimento').value.trim(),
-    !!document.getElementById('contabilFinanceiro').value.trim(),
-    !!document.getElementById('conexao').value.trim(),
-    !!document.getElementById('frase').value.trim()
+  const NATUREZAS = [
+    'Aluguel / Receita',
+    'Compra de bem / Imóvel',
+    'Despesa / Aluguel pago',
+    'Imposto / Taxa / Multa',
+    'Empréstimo / Financiamento',
+    'Outros'
   ];
-  const pct = Math.round(checks.filter(Boolean).length / checks.length * 100);
-  document.getElementById('progressPct').textContent = pct + '%';
-  document.getElementById('progressFill').style.width = pct + '%';
-}
 
-/* ---------- RESULTADO ---------- */
-function mensagemFinal(d) {
-  if (d.patrimonio < 0)              return 'Ficou no vermelho. Na vida real, isso seria um alerta: hora de revisar os controles!';
-  if (d.patrimonio < d.capital)      return 'Terminou abaixo do capital inicial. Sem controle do caixa, o dinheiro escorre entre os dedos.';
-  if (d.patrimonio < d.capital * 2)  return 'Crescimento sólido! Você mostrou que dá para avançar sem perder o controle.';
-  if (d.patrimonio < d.capital * 3)  return 'Excelente! Você equilibrou compras, obrigações e caixa como um gestor de verdade.';
-  return 'Impressionante! Dominou o tabuleiro — agora o desafio é levar essa organização para a Metalúrgica Joinville.';
-}
-
-function mostrarResultado() {
-  calcular();
-  const d = window._dados;
-  const titulo = calcularTitulo(d.patrimonio, d.capital);
-  const nome = document.getElementById('aluno').value.trim() || 'Jogador(a)';
-  const empresa = document.getElementById('empresa').value.trim();
-  const emoji = document.getElementById('emoji').value || titulo.emoji;
-  const frase = document.getElementById('frase').value.trim() || 'Joguei, registrei e analisei meus resultados.';
-
-  document.getElementById('certEmoji').textContent = emoji;
-  document.getElementById('certNivel').textContent = titulo.emoji + ' ' + titulo.nome;
-  document.getElementById('certNome').textContent = empresa ? `${nome} · ${empresa}` : nome;
-  document.getElementById('certFrase').textContent = '"' + frase + '"';
-  document.getElementById('certCaixa').textContent = fmt.format(d.caixa);
-  document.getElementById('certBens').textContent = fmt.format(d.bens);
-  document.getElementById('certDividas').textContent = fmt.format(d.dividas);
-  document.getElementById('certPatrimonio').textContent = fmt.format(d.patrimonio);
-  document.getElementById('certImpostos').textContent = fmt.format(d.impostos);
-  document.getElementById('certConciliacao').textContent = d.textoConciliacao;
-  document.getElementById('certMsg').textContent = mensagemFinal(d);
-
-  const res = document.getElementById('resultado');
-  res.hidden = false;
-  res.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  salvarDebounced();
-}
-
-/* ---------- PDF ---------- */
-async function baixarPDF() {
-  const btn = document.getElementById('btnPDF');
-  const original = btn.innerHTML;
-
-  btn.disabled = true;
-  btn.innerHTML = '⏳ Gerando PDF...';
-
-  const aluno = (document.getElementById('aluno').value || 'jogador').trim();
-  const slug = aluno.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jogador';
-  const filename = `resultado-banco-imobiliario-${slug}.pdf`;
-
-  if (!window.html2pdf) {
-    btn.innerHTML = '🖨️ Abrindo impressão...';
-    document.body.classList.add('print-result-only');
-    setTimeout(() => {
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove('print-result-only');
-        btn.innerHTML = original;
-        btn.disabled = false;
-      }, 500);
-    }, 200);
-    return;
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  let wrapper = null;
-
-  try {
-    const cert = document.querySelector('.certificado').cloneNode(true);
-    const b = cert.querySelector('button');
-    if (b) b.remove();
-    const nota = cert.querySelector('.pdf-nota');
-    if (nota) nota.remove();
-
-    wrapper = document.createElement('div');
-    wrapper.style.position = 'absolute';
-    wrapper.style.left = '-9999px';
-    wrapper.style.top = '0';
-    wrapper.style.width = '210mm';
-    wrapper.style.background = '#ffffff';
-    wrapper.style.padding = '15mm';
-    wrapper.style.boxSizing = 'border-box';
-    wrapper.style.fontFamily = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-
-    wrapper.appendChild(cert);
-    document.body.appendChild(wrapper);
-
-    await new Promise(resolve => requestAnimationFrame(resolve));
-    await new Promise(resolve => requestAnimationFrame(resolve));
-    await new Promise(resolve => setTimeout(resolve, 150));
-
-    await html2pdf().set({
-      margin: 0,
-      filename: filename,
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#ffffff',
-        logging: false,
-        scrollY: 0
-      },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    }).from(wrapper).save();
-
-    document.body.removeChild(wrapper);
-
-    btn.innerHTML = '✅ PDF baixado!';
-    setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 2000);
-  } catch (err) {
-    console.error('Erro ao gerar PDF:', err);
-    if (wrapper && document.body.contains(wrapper)) document.body.removeChild(wrapper);
-
-    btn.innerHTML = '❌ Erro. Tentando impressão...';
-    document.body.classList.add('print-result-only');
-    setTimeout(() => {
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove('print-result-only');
-        btn.innerHTML = original;
-        btn.disabled = false;
-      }, 500);
-    }, 300);
+  function criarLinhaFluxo(dados = { desc: '', nat: 'Aluguel / Receita', ent: '', sai: '' }) {
+    const tbody = document.getElementById('tbody-fluxo');
+    const num = tbody.children.length + 1;
+    const tr = document.createElement('tr');
+    const opcoes = NATUREZAS.map(n => `<option value="${n}" ${dados.nat === n ? 'selected' : ''}>${n}</option>`).join('');
+    tr.innerHTML = `
+      <td>${num}</td>
+      <td><input type="text" class="f-desc" placeholder="${num === 1 ? 'Ex.: aluguel recebido' : ''}" value="${esc(dados.desc)}"></td>
+      <td><select class="f-nat">${opcoes}</select></td>
+      <td><input class="entrada f-ent" type="number" step="0.01" min="0" value="${dados.ent}" oninput="calcular()"></td>
+      <td><input class="saida f-sai" type="number" step="0.01" min="0" value="${dados.sai}" oninput="calcular()"></td>
+    `;
+    tbody.appendChild(tr);
   }
-}
 
-/* ---------- SALVAMENTO AUTOMÁTICO ---------- */
-let saveTimer = null;
-let flashTimer = null;
+  function criarLinhaBem(dados = { desc: '', val: '' }) {
+    const tbody = document.getElementById('tbody-bens');
+    const num = tbody.children.length + 1;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${num}</td>
+      <td><input type="text" class="b-desc" placeholder="${num === 1 ? 'Ex.: terreno no Ponto 5' : ''}" value="${esc(dados.desc)}"></td>
+      <td><input class="bem b-val" type="number" step="0.01" min="0" value="${dados.val}" oninput="calcular()"></td>
+    `;
+    tbody.appendChild(tr);
+  }
 
-function coletarEstado() {
-  const d = {};
-  CAMPOS_SIMPLES.forEach(id => {
+  function criarLinhaDivida(dados = { desc: '', val: '' }) {
+    const tbody = document.getElementById('tbody-dividas');
+    const num = tbody.children.length + 1;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${num}</td>
+      <td><input type="text" class="d-desc" placeholder="${num === 1 ? 'Ex.: empréstimo bancário' : ''}" value="${esc(dados.desc)}"></td>
+      <td><input class="divida d-val" type="number" step="0.01" min="0" value="${dados.val}" oninput="calcular()"></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function adicionarLinhaFluxo() { criarLinhaFluxo(); salvarLocal(); }
+  function adicionarLinhaBem() { criarLinhaBem(); salvarLocal(); }
+  function adicionarLinhaDivida() { criarLinhaDivida(); salvarLocal(); }
+
+  function valor(id) {
     const el = document.getElementById(id);
-    if (el) d[id] = el.value;
-  });
-  d.semDividas = document.getElementById('semDividas').checked;
-  d.transacoes = [...document.querySelectorAll('.tx-line')].map(l => ({
-    tipo: l.querySelector('.tx-tipo').value,
-    valor: l.querySelector('.tx-valor').value
-  }));
-  d.bens = [...document.querySelectorAll('.bem-line')].map(l => ({
-    tipo: l.querySelector('.bem-tipo').value,
-    valor: l.querySelector('.bem-valor').value
-  }));
-  d.dividas = [...document.querySelectorAll('.divida-line')].map(l => ({
-    tipo: l.querySelector('.divida-tipo').value,
-    valor: l.querySelector('.divida-valor').value
-  }));
-  d.resultadoMostrado = !document.getElementById('resultado').hidden;
-  return d;
-}
+    const v = parseFloat(el.value);
+    return isNaN(v) ? 0 : v;
+  }
 
-function salvar() {
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(coletarEstado()));
-    flashSalvo();
-  } catch (e) {}
-}
+  function somarClasse(classe) {
+    let total = 0;
+    document.querySelectorAll('.' + classe).forEach(function (el) {
+      const v = parseFloat(el.value);
+      if (!isNaN(v)) total += v;
+    });
+    return total;
+  }
 
-function salvarDebounced() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(salvar, 300);
-}
+  function somarImpostos() {
+    let total = 0;
+    document.querySelectorAll('#tbody-fluxo tr').forEach(function (tr) {
+      const nat = tr.querySelector('.f-nat').value;
+      const sai = parseFloat(tr.querySelector('.f-sai').value);
+      if (nat.includes('Imposto') && !isNaN(sai)) total += sai;
+    });
+    return total;
+  }
 
-function flashSalvo() {
-  const chip = document.getElementById('chipSalvo');
-  chip.classList.add('show');
-  clearTimeout(flashTimer);
-  flashTimer = setTimeout(() => chip.classList.remove('show'), 1500);
-}
+  function calcular() {
+    const capital = valor('capital');
+    const entradas = somarClasse('entrada');
+    const saidas = somarClasse('saida');
+    const bens = somarClasse('bem');
+    const dividas = somarClasse('divida');
+    const impostos = somarImpostos();
 
-function restaurar() {
-  let raw;
-  try { raw = localStorage.getItem(SAVE_KEY); } catch { return false; }
-  if (!raw) return false;
-  let d;
-  try { d = JSON.parse(raw); } catch { return false; }
-  if (!d) return false;
+    const saldo = capital + entradas - saidas;
+    const ativoTotal = saldo + bens;
+    const patrimonio = ativoTotal - dividas;
 
-  CAMPOS_SIMPLES.forEach(id => {
-    const el = document.getElementById(id);
-    if (el && d[id] != null) el.value = d[id];
-  });
-  const chk = document.getElementById('semDividas');
-  if (chk) chk.checked = !!d.semDividas;
+    document.getElementById('totalEntradas').textContent = moeda.format(entradas);
+    document.getElementById('totalSaidas').textContent = moeda.format(saidas);
+    document.getElementById('saldoFinal').textContent = moeda.format(saldo);
+    document.getElementById('totalBens').textContent = moeda.format(bens);
+    document.getElementById('totalDividas').textContent = moeda.format(dividas);
 
-  function restaurarLinhas(containerId, criarFn, dados, prefixo) {
-    const cont = document.getElementById(containerId);
-    cont.innerHTML = '';
-    if (Array.isArray(dados) && dados.length) {
-      dados.forEach(item => {
-        const line = criarFn();
-        const sel = line.querySelector('.' + prefixo + '-tipo');
-        const inp = line.querySelector('.' + prefixo + '-valor');
-        if (item && item.tipo && sel) sel.value = item.tipo;
-        if (item && item.valor != null && inp) inp.value = item.valor;
-        cont.appendChild(line);
-      });
+    document.getElementById('resumoCaixa').textContent = moeda.format(saldo);
+    document.getElementById('resumoBens').textContent = moeda.format(bens);
+    document.getElementById('resumoDividas').textContent = moeda.format(dividas);
+    document.getElementById('ativoTotal').textContent = moeda.format(ativoTotal);
+    document.getElementById('patrimonio').textContent = moeda.format(patrimonio);
+    document.getElementById('totalImpostos').textContent = moeda.format(impostos);
+
+    const campoContado = document.getElementById('caixaContado');
+    const saidaDiferenca = document.getElementById('diferenca');
+
+    if (campoContado.value === '') {
+      saidaDiferenca.textContent = '—';
+      saidaDiferenca.className = '';
     } else {
-      cont.appendChild(criarFn());
+      const contado = parseFloat(campoContado.value);
+      const diferenca = (isNaN(contado) ? 0 : contado) - saldo;
+      saidaDiferenca.textContent = moeda.format(diferenca);
+      saidaDiferenca.className = Math.abs(diferenca) < 0.005 ? 'ok' : 'alerta';
     }
   }
 
-  restaurarLinhas('transacoes-container', criarLinhaTx, d.transacoes, 'tx');
-  restaurarLinhas('bens-container', criarLinhaBem, d.bens, 'bem');
-  restaurarLinhas('dividas-container', criarLinhaDivida, d.dividas, 'divida');
+  function salvarLocal() {
+    const fluxo = [...document.querySelectorAll('#tbody-fluxo tr')].map(tr => ({
+      desc: tr.querySelector('.f-desc').value,
+      nat: tr.querySelector('.f-nat').value,
+      ent: tr.querySelector('.f-ent').value,
+      sai: tr.querySelector('.f-sai').value
+    }));
+    const bens = [...document.querySelectorAll('#tbody-bens tr')].map(tr => ({
+      desc: tr.querySelector('.b-desc').value,
+      val: tr.querySelector('.b-val').value
+    }));
+    const dividas = [...document.querySelectorAll('#tbody-dividas tr')].map(tr => ({
+      desc: tr.querySelector('.d-desc').value,
+      val: tr.querySelector('.d-val').value
+    }));
 
-  calcular();
+    const estado = {
+      aluno: document.getElementById('aluno').value,
+      turma: document.getElementById('turma').value,
+      data: document.getElementById('data').value,
+      empresa: document.getElementById('empresa').value,
+      capital: document.getElementById('capital').value,
+      caixaContado: document.getElementById('caixaContado').value,
+      dificuldade: document.getElementById('dificuldade').value,
+      diferencaConceito: document.getElementById('diferencaConceito').value,
+      conexaoProjeto: document.getElementById('conexaoProjeto').value,
+      aprendizado: document.getElementById('aprendizado').value,
+      fluxo, bens, dividas
+    };
 
-  if (d.resultadoMostrado) {
-    setTimeout(mostrarResultado, 150);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('statusSalvo').textContent = 'Salvo automaticamente às ' + hora + '.';
+    } catch (e) {}
   }
-  return true;
-}
 
-function limparTudo() {
-  if (!confirm('Tem certeza? Todos os dados preenchidos serão apagados e não poderão ser recuperados.')) return;
-  try { localStorage.removeItem(SAVE_KEY); } catch {}
-  location.reload();
-}
+  function iniciarPadrao() {
+    for (let i = 0; i < 10; i++) criarLinhaFluxo();
+    for (let i = 0; i < 6; i++) criarLinhaBem();
+    for (let i = 0; i < 6; i++) criarLinhaDivida();
+    const dataEl = document.getElementById('data');
+    if (!dataEl.value) dataEl.valueAsDate = new Date();
+  }
 
-/* ---------- INICIALIZAÇÃO ---------- */
-(function init() {
-  for (let i = 0; i < 4; i++) document.getElementById('transacoes-container').appendChild(criarLinhaTx());
-  for (let i = 0; i < 2; i++) document.getElementById('bens-container').appendChild(criarLinhaBem());
-  for (let i = 0; i < 2; i++) document.getElementById('dividas-container').appendChild(criarLinhaDivida());
+  function carregarLocal() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) { iniciarPadrao(); return; }
+      const d = JSON.parse(raw);
+      document.getElementById('aluno').value = d.aluno || '';
+      document.getElementById('turma').value = d.turma || '';
+      document.getElementById('data').value = d.data || '';
+      document.getElementById('empresa').value = d.empresa || '';
+      document.getElementById('capital').value = d.capital ?? '0';
+      document.getElementById('caixaContado').value = d.caixaContado || '';
+      document.getElementById('dificuldade').value = d.dificuldade || '';
+      document.getElementById('diferencaConceito').value = d.diferencaConceito || '';
+      document.getElementById('conexaoProjeto').value = d.conexaoProjeto || '';
+      document.getElementById('aprendizado').value = d.aprendizado || '';
 
-  const dataEl = document.getElementById('data');
-  if (!dataEl.value) dataEl.valueAsDate = new Date();
+      (d.fluxo && d.fluxo.length ? d.fluxo : Array(10).fill({})).forEach(r => criarLinhaFluxo(r));
+      (d.bens && d.bens.length ? d.bens : Array(6).fill({})).forEach(r => criarLinhaBem(r));
+      (d.dividas && d.dividas.length ? d.dividas : Array(6).fill({})).forEach(r => criarLinhaDivida(r));
+    } catch (e) {
+      iniciarPadrao();
+    }
+  }
 
-  restaurar();
+  function limparDados() {
+    if (!confirm('Deseja apagar todos os dados preenchidos neste relatório?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
 
-  CAMPOS_SIMPLES.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener('input', salvarDebounced);
-    el.addEventListener('change', salvarDebounced);
+  document.addEventListener('input', function (e) {
+    if (e.target.matches('input, select, textarea')) {
+      calcular();
+      salvarLocal();
+    }
   });
-  document.getElementById('semDividas').addEventListener('change', salvarDebounced);
 
-  calcular();
-})();
+  window.addEventListener('load', function () {
+    carregarLocal();
+    calcular();
+  });
 </script>
 </body>
 </html>

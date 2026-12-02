@@ -55,6 +55,7 @@
     display:flex;
     justify-content:space-between;
     align-items:center;
+    gap:12px;
   }
   .dados-grid{
     display:grid;
@@ -128,6 +129,18 @@
     font-weight:bold;
   }
   .btn-linha:hover{background:var(--azul-claro);}
+  .btn-remover{
+    background:#fff;
+    color:var(--vermelho);
+    border:1px solid #e0b4b4;
+    padding:2px 7px;
+    font-size:12px;
+    border-radius:3px;
+    cursor:pointer;
+    font-weight:bold;
+    line-height:1;
+  }
+  .btn-remover:hover{background:#fde8e8;}
   .resumo-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -175,6 +188,7 @@
     display:flex;
     gap:10px;
     justify-content:flex-end;
+    flex-wrap:wrap;
   }
   button{
     border:none;
@@ -205,6 +219,7 @@
     text-align:center;
     font-size:11px;
   }
+  .col-acao{width:42px; text-align:center;}
   @media print{
     @page{size:A4; margin:12mm;}
     body{background:#fff; padding:0; font-size:11.5px;}
@@ -224,7 +239,7 @@
 
 <div class="folha">
   <h1>Relatório Individual</h1>
-  <div class="subtitulo">Banco Imobiliário Adaptado — SA: Join Xperience | Projeto: Metalúrgica Joinville</div>
+  <div class="subtitulo">Banco Imobiliário Adaptado — Atividade de Educação Financeira</div>
 
   <div class="dados-grid">
     <div class="campo">
@@ -241,12 +256,12 @@
     </div>
     <div class="dados-subgrid">
       <div class="campo">
-        <label for="empresa">Nome da empresa no jogo (opcional)</label>
-        <input id="empresa" type="text" placeholder="Ex.: Metalúrgica Alpha">
+        <label for="equipe">Nome da Equipe</label>
+        <input id="equipe" type="text" placeholder="Ex.: Equipe Alfa">
       </div>
       <div class="campo">
         <label for="capital">Capital inicial recebido (R$)</label>
-        <input id="capital" type="number" step="0.01" min="0" value="0" oninput="calcular()">
+        <input id="capital" type="number" step="0.01" min="0" value="0" inputmode="decimal" oninput="calcular()">
       </div>
     </div>
   </div>
@@ -256,15 +271,16 @@
       <span>1. Fluxo de caixa — meus registros no jogo</span>
       <button type="button" class="btn-linha no-print" onclick="adicionarLinhaFluxo()">+ Adicionar linha</button>
     </h2>
-    <p class="obs">Registre apenas transações que realmente ocorreram. Entrada = dinheiro que entrou. Saída = dinheiro que saiu.</p>
+    <p class="obs">Registre apenas transações que realmente ocorreram. Em cada linha, preencha <b>ou</b> a coluna Entrada <b>ou</b> a coluna Saída.</p>
     <table>
       <thead>
         <tr>
           <th style="width:6%;">Nº</th>
           <th>Histórico da transação</th>
-          <th style="width:24%;">Natureza da operação</th>
-          <th style="width:16%;">Entrada (R$)</th>
-          <th style="width:16%;">Saída (R$)</th>
+          <th style="width:22%;">Natureza da operação</th>
+          <th style="width:15%;">Entrada (R$)</th>
+          <th style="width:15%;">Saída (R$)</th>
+          <th class="col-acao no-print"></th>
         </tr>
       </thead>
       <tbody id="tbody-fluxo"></tbody>
@@ -273,6 +289,7 @@
           <td colspan="3">Totais</td>
           <td class="valor-total"><output id="totalEntradas">R$ 0,00</output></td>
           <td class="valor-total"><output id="totalSaidas">R$ 0,00</output></td>
+          <td class="no-print"></td>
         </tr>
       </tfoot>
     </table>
@@ -296,6 +313,7 @@
           <th style="width:6%;">Nº</th>
           <th>Descrição do bem</th>
           <th style="width:22%;">Valor investido (R$)</th>
+          <th class="col-acao no-print"></th>
         </tr>
       </thead>
       <tbody id="tbody-bens"></tbody>
@@ -303,6 +321,7 @@
         <tr class="linha-total">
           <td colspan="2">Total de bens</td>
           <td class="valor-total"><output id="totalBens">R$ 0,00</output></td>
+          <td class="no-print"></td>
         </tr>
       </tfoot>
     </table>
@@ -320,6 +339,7 @@
           <th style="width:6%;">Nº</th>
           <th>Descrição da dívida/obrigação</th>
           <th style="width:22%;">Valor (R$)</th>
+          <th class="col-acao no-print"></th>
         </tr>
       </thead>
       <tbody id="tbody-dividas"></tbody>
@@ -327,6 +347,7 @@
         <tr class="linha-total">
           <td colspan="2">Total de dívidas</td>
           <td class="valor-total"><output id="totalDividas">R$ 0,00</output></td>
+          <td class="no-print"></td>
         </tr>
       </tfoot>
     </table>
@@ -346,7 +367,7 @@
     <div class="destaque">
       <div class="resumo-item">
         <span>Conferência: caixa contado na mesa (opcional)</span>
-        <input id="caixaContado" type="number" step="0.01" min="0" style="max-width:160px;" oninput="calcular()">
+        <input id="caixaContado" type="number" step="0.01" min="0" inputmode="decimal" style="max-width:160px;" oninput="calcular()">
       </div>
       <div class="resumo-item">
         <span>Diferença entre caixa contado e calculado</span>
@@ -360,19 +381,19 @@
     <h2>5. Reflexão individual</h2>
     <div class="campo">
       <label for="dificuldade">1. Qual foi a maior dificuldade para controlar o dinheiro durante o jogo?</label>
-      <textarea id="dificuldade" placeholder="Ex.: esqueci de registrar uma saída; confundi dinheiro em caixa com lucro; comprei sem deixar reserva..."></textarea>
+      <textarea id="dificuldade" placeholder="Ex.: esqueci de registrar uma saída; comprei sem deixar reserva..."></textarea>
     </div>
     <div class="campo" style="margin-top:8px;">
-      <label for="diferencaConceito">2. Explique com suas palavras a diferença entre Contábil e Financeiro usando exemplos do jogo.</label>
-      <textarea id="diferencaConceito" placeholder="Ex.: quando comprei um terreno, o dinheiro saiu do caixa (financeiro), mas entrou um bem no patrimônio (contábil)..."></textarea>
+      <label for="entradaSaida">2. Olhando o Quadro 1 (Fluxo de Caixa), descreva uma transação que você registrou e explique por que ela é uma entrada ou uma saída.</label>
+      <textarea id="entradaSaida" placeholder="Ex.: o aluguel recebido foi uma entrada porque o dinheiro entrou no meu caixa..."></textarea>
     </div>
     <div class="campo" style="margin-top:8px;">
-      <label for="conexaoProjeto">3. Conexão com o Projeto: Se uma partida rápida já gera falhas sem registro padronizado, que problemas a "Metalúrgica Joinville" enfrenta ao crescer sem organizar suas rotinas e o sistema ERP?</label>
-      <textarea id="conexaoProjeto" placeholder="Ex.: falta de controle no fluxo de caixa, atraso no pagamento de impostos, pagamentos duplicados, decisões sem dados confiáveis..."></textarea>
+      <label for="caixaPatrimonio">3. Você terminou o jogo com dinheiro em caixa diferente do valor dos bens que possui? Por que o "saldo final" sozinho não conta toda a sua história no jogo?</label>
+      <textarea id="caixaPatrimonio" placeholder="Ex.: gastei dinheiro comprando terrenos, então o caixa caiu, mas eu ainda tenho os bens..."></textarea>
     </div>
     <div class="campo" style="margin-top:8px;">
-      <label for="aprendizado">4. O que você aprendeu que levará para a rotina administrativa?</label>
-      <textarea id="aprendizado" placeholder="Ex.: registrar toda entrada e saída; conferir o caixa; separar bens de despesas..."></textarea>
+      <label for="semRegistro">4. O que aconteceria se nenhum jogador anotasse nada durante a partida? Como saber quem ganhou?</label>
+      <textarea id="semRegistro" placeholder="Ex.: ninguém saberia o saldo real, surgiriam discussões, as decisões seriam no 'achismo'..."></textarea>
     </div>
   </div>
 
@@ -405,50 +426,72 @@
   ];
 
   function esc(str) {
-    return String(str || '')
+    return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
 
-  function criarLinhaFluxo(dados = { desc: '', nat: 'Aluguel / Receita', ent: '', sai: '' }) {
+  function criarLinhaFluxo(dados = {}) {
     const tbody = document.getElementById('tbody-fluxo');
     const num = tbody.children.length + 1;
     const tr = document.createElement('tr');
-    const opcoes = NATUREZAS.map(n => `<option value="${n}" ${dados.nat === n ? 'selected' : ''}>${n}</option>`).join('');
+    const natAtual = dados.nat || 'Aluguel / Receita';
+    const opcoes = NATUREZAS.map(n =>
+      `<option value="${esc(n)}" ${natAtual === n ? 'selected' : ''}>${esc(n)}</option>`
+    ).join('');
     tr.innerHTML = `
-      <td>${num}</td>
+      <td class="num">${num}</td>
       <td><input type="text" class="f-desc" placeholder="${num === 1 ? 'Ex.: aluguel recebido' : ''}" value="${esc(dados.desc)}"></td>
       <td><select class="f-nat">${opcoes}</select></td>
-      <td><input class="entrada f-ent" type="number" step="0.01" min="0" value="${dados.ent}" oninput="calcular()"></td>
-      <td><input class="saida f-sai" type="number" step="0.01" min="0" value="${dados.sai}" oninput="calcular()"></td>
+      <td><input class="entrada f-ent" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(dados.ent)}" oninput="calcular()"></td>
+      <td><input class="saida f-sai" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(dados.sai)}" oninput="calcular()"></td>
+      <td class="col-acao no-print"><button type="button" class="btn-remover" title="Remover linha" onclick="removerLinha(this)">×</button></td>
     `;
     tbody.appendChild(tr);
   }
 
-  function criarLinhaBem(dados = { desc: '', val: '' }) {
+  function criarLinhaBem(dados = {}) {
     const tbody = document.getElementById('tbody-bens');
     const num = tbody.children.length + 1;
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${num}</td>
+      <td class="num">${num}</td>
       <td><input type="text" class="b-desc" placeholder="${num === 1 ? 'Ex.: terreno no Ponto 5' : ''}" value="${esc(dados.desc)}"></td>
-      <td><input class="bem b-val" type="number" step="0.01" min="0" value="${dados.val}" oninput="calcular()"></td>
+      <td><input class="bem b-val" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(dados.val)}" oninput="calcular()"></td>
+      <td class="col-acao no-print"><button type="button" class="btn-remover" title="Remover linha" onclick="removerLinha(this)">×</button></td>
     `;
     tbody.appendChild(tr);
   }
 
-  function criarLinhaDivida(dados = { desc: '', val: '' }) {
+  function criarLinhaDivida(dados = {}) {
     const tbody = document.getElementById('tbody-dividas');
     const num = tbody.children.length + 1;
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${num}</td>
+      <td class="num">${num}</td>
       <td><input type="text" class="d-desc" placeholder="${num === 1 ? 'Ex.: empréstimo bancário' : ''}" value="${esc(dados.desc)}"></td>
-      <td><input class="divida d-val" type="number" step="0.01" min="0" value="${dados.val}" oninput="calcular()"></td>
+      <td><input class="divida d-val" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(dados.val)}" oninput="calcular()"></td>
+      <td class="col-acao no-print"><button type="button" class="btn-remover" title="Remover linha" onclick="removerLinha(this)">×</button></td>
     `;
     tbody.appendChild(tr);
+  }
+
+  function renumerar(tbody) {
+    Array.from(tbody.children).forEach(function (tr, i) {
+      const cel = tr.querySelector('td.num');
+      if (cel) cel.textContent = i + 1;
+    });
+  }
+
+  function removerLinha(btn) {
+    const tr = btn.closest('tr');
+    const tbody = tr.parentElement;
+    tr.remove();
+    renumerar(tbody);
+    calcular();
+    salvarLocal();
   }
 
   function adicionarLinhaFluxo() { criarLinhaFluxo(); salvarLocal(); }
@@ -473,9 +516,13 @@
   function somarImpostos() {
     let total = 0;
     document.querySelectorAll('#tbody-fluxo tr').forEach(function (tr) {
-      const nat = tr.querySelector('.f-nat').value;
-      const sai = parseFloat(tr.querySelector('.f-sai').value);
-      if (nat.includes('Imposto') && !isNaN(sai)) total += sai;
+      const natEl = tr.querySelector('.f-nat');
+      const saiEl = tr.querySelector('.f-sai');
+      if (!natEl || !saiEl) return;
+      if (natEl.value && natEl.value.indexOf('Imposto') !== -1) {
+        const v = parseFloat(saiEl.value);
+        if (!isNaN(v)) total += v;
+      }
     });
     return total;
   }
@@ -520,33 +567,41 @@
   }
 
   function salvarLocal() {
-    const fluxo = [...document.querySelectorAll('#tbody-fluxo tr')].map(tr => ({
-      desc: tr.querySelector('.f-desc').value,
-      nat: tr.querySelector('.f-nat').value,
-      ent: tr.querySelector('.f-ent').value,
-      sai: tr.querySelector('.f-sai').value
-    }));
-    const bens = [...document.querySelectorAll('#tbody-bens tr')].map(tr => ({
-      desc: tr.querySelector('.b-desc').value,
-      val: tr.querySelector('.b-val').value
-    }));
-    const dividas = [...document.querySelectorAll('#tbody-dividas tr')].map(tr => ({
-      desc: tr.querySelector('.d-desc').value,
-      val: tr.querySelector('.d-val').value
-    }));
+    const fluxo = Array.from(document.querySelectorAll('#tbody-fluxo tr')).map(function (tr) {
+      return {
+        desc: tr.querySelector('.f-desc').value,
+        nat: tr.querySelector('.f-nat').value,
+        ent: tr.querySelector('.f-ent').value,
+        sai: tr.querySelector('.f-sai').value
+      };
+    });
+    const bens = Array.from(document.querySelectorAll('#tbody-bens tr')).map(function (tr) {
+      return {
+        desc: tr.querySelector('.b-desc').value,
+        val: tr.querySelector('.b-val').value
+      };
+    });
+    const dividas = Array.from(document.querySelectorAll('#tbody-dividas tr')).map(function (tr) {
+      return {
+        desc: tr.querySelector('.d-desc').value,
+        val: tr.querySelector('.d-val').value
+      };
+    });
 
     const estado = {
       aluno: document.getElementById('aluno').value,
       turma: document.getElementById('turma').value,
       data: document.getElementById('data').value,
-      empresa: document.getElementById('empresa').value,
+      equipe: document.getElementById('equipe').value,
       capital: document.getElementById('capital').value,
       caixaContado: document.getElementById('caixaContado').value,
       dificuldade: document.getElementById('dificuldade').value,
-      diferencaConceito: document.getElementById('diferencaConceito').value,
-      conexaoProjeto: document.getElementById('conexaoProjeto').value,
-      aprendizado: document.getElementById('aprendizado').value,
-      fluxo, bens, dividas
+      entradaSaida: document.getElementById('entradaSaida').value,
+      caixaPatrimonio: document.getElementById('caixaPatrimonio').value,
+      semRegistro: document.getElementById('semRegistro').value,
+      fluxo: fluxo,
+      bens: bens,
+      dividas: dividas
     };
 
     try {
@@ -569,20 +624,29 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) { iniciarPadrao(); return; }
       const d = JSON.parse(raw);
+
       document.getElementById('aluno').value = d.aluno || '';
       document.getElementById('turma').value = d.turma || '';
-      document.getElementById('data').value = d.data || '';
-      document.getElementById('empresa').value = d.empresa || '';
-      document.getElementById('capital').value = d.capital ?? '0';
+      document.getElementById('data').value = d.data || new Date().toISOString().slice(0, 10);
+      // migração: versões anteriores usavam "empresa"
+      document.getElementById('equipe').value = d.equipe || d.empresa || '';
+      document.getElementById('capital').value = (d.capital != null ? d.capital : '0');
       document.getElementById('caixaContado').value = d.caixaContado || '';
-      document.getElementById('dificuldade').value = d.dificuldade || '';
-      document.getElementById('diferencaConceito').value = d.diferencaConceito || '';
-      document.getElementById('conexaoProjeto').value = d.conexaoProjeto || '';
-      document.getElementById('aprendizado').value = d.aprendizado || '';
 
-      (d.fluxo && d.fluxo.length ? d.fluxo : Array(10).fill({})).forEach(r => criarLinhaFluxo(r));
-      (d.bens && d.bens.length ? d.bens : Array(6).fill({})).forEach(r => criarLinhaBem(r));
-      (d.dividas && d.dividas.length ? d.dividas : Array(6).fill({})).forEach(r => criarLinhaDivida(r));
+      // Reflexões — com migração das chaves antigas quando existirem
+      document.getElementById('dificuldade').value = d.dificuldade || '';
+      document.getElementById('entradaSaida').value = d.entradaSaida || d.diferencaConceito || '';
+      document.getElementById('caixaPatrimonio').value = d.caixaPatrimonio || '';
+      document.getElementById('semRegistro').value = d.semRegistro || d.conexaoProjeto || '';
+
+      // Arrays: se a chave existir (mesmo vazia), respeitamos; só usamos padrão quando ausente
+      const fluxo   = Array.isArray(d.fluxo)   ? d.fluxo   : Array(10).fill({});
+      const bens    = Array.isArray(d.bens)    ? d.bens    : Array(6).fill({});
+      const dividas = Array.isArray(d.dividas) ? d.dividas : Array(6).fill({});
+
+      fluxo.forEach(function (r) { criarLinhaFluxo(r); });
+      bens.forEach(function (r) { criarLinhaBem(r); });
+      dividas.forEach(function (r) { criarLinhaDivida(r); });
     } catch (e) {
       iniciarPadrao();
     }
@@ -595,10 +659,20 @@
   }
 
   document.addEventListener('input', function (e) {
-    if (e.target.matches('input, select, textarea')) {
-      calcular();
-      salvarLocal();
+    const alvo = e.target;
+    if (!alvo.matches('input, select, textarea')) return;
+
+    // Impede preencher Entrada e Saída na mesma linha
+    if (alvo.matches('.f-ent') && alvo.value !== '') {
+      const sai = alvo.closest('tr').querySelector('.f-sai');
+      if (sai && sai.value !== '') sai.value = '';
+    } else if (alvo.matches('.f-sai') && alvo.value !== '') {
+      const ent = alvo.closest('tr').querySelector('.f-ent');
+      if (ent && ent.value !== '') ent.value = '';
     }
+
+    calcular();
+    salvarLocal();
   });
 
   window.addEventListener('load', function () {
